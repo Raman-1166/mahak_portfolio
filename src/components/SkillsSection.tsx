@@ -35,38 +35,38 @@ const SkillCard = ({
 }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 40, scale: 0.95 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      whileHover={{ y: -8, scale: 1.02 }}
-      className="group card-gradient border border-border/50 rounded-xl p-6 transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30"
+      transition={{ duration: 0.6, delay: index * 0.12, ease: [0.4, 0, 0.2, 1] }}
+      whileHover={{ y: -10, scale: 1.02 }}
+      className="group glass-effect rounded-xl p-6 transition-all duration-400 hover:shadow-xl hover:shadow-primary/15"
     >
       <div className="flex items-start gap-4">
         <motion.div
-          whileHover={{ rotate: 10, scale: 1.1 }}
-          transition={{ type: "spring", stiffness: 300 }}
-          className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center flex-shrink-0 group-hover:from-primary/30 group-hover:to-accent/30 transition-all duration-300"
+          whileHover={{ rotate: 15, scale: 1.15 }}
+          transition={{ type: "spring", stiffness: 400, damping: 15 }}
+          className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center flex-shrink-0 group-hover:from-primary/30 group-hover:to-accent/30 transition-all duration-400"
         >
           <skill.icon className="w-6 h-6 text-primary" />
         </motion.div>
         <div className="flex-1 min-w-0">
           <h3 className="font-semibold text-foreground mb-3 truncate">{skill.name}</h3>
           <div className="relative">
-            <div className="h-2 bg-muted rounded-full overflow-hidden">
+            <div className="h-2 bg-muted/50 rounded-full overflow-hidden">
               <motion.div
                 initial={{ width: 0 }}
                 whileInView={{ width: `${skill.level}%` }}
                 viewport={{ once: true }}
-                transition={{ duration: 1, delay: 0.3 + index * 0.1, ease: "easeOut" }}
+                transition={{ duration: 1.2, delay: 0.4 + index * 0.12, ease: [0.4, 0, 0.2, 1] }}
                 className="h-full bg-gradient-to-r from-primary to-accent rounded-full"
               />
             </div>
             <motion.span
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
+              initial={{ opacity: 0, y: 5 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.8 + index * 0.1 }}
+              transition={{ delay: 1 + index * 0.12 }}
               className="absolute right-0 -top-6 text-xs text-muted-foreground font-mono"
             >
               {skill.level}%
@@ -80,43 +80,67 @@ const SkillCard = ({
 
 export const SkillsSection = () => {
   return (
-    <section id="skills" className="py-24 relative">
-      {/* Background decoration */}
+    <section id="skills" className="py-24 relative overflow-hidden">
+      {/* Premium background decoration */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 -right-32 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 -left-32 w-64 h-64 bg-accent/5 rounded-full blur-3xl" />
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.5 }}
+          className="absolute top-1/4 -right-40 w-80 h-80 bg-primary/8 rounded-full blur-[100px]"
+        />
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.5, delay: 0.3 }}
+          className="absolute bottom-1/4 -left-40 w-80 h-80 bg-accent/8 rounded-full blur-[100px]"
+        />
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
           className="text-center mb-16"
         >
           <motion.span
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
+            transition={{ delay: 0.2, duration: 0.6 }}
             className="inline-block font-mono text-primary text-sm mb-4"
           >
             // My Skills
           </motion.span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="text-3xl sm:text-4xl font-bold text-foreground mb-4"
+          >
             Technical Expertise
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full" />
+          </motion.h2>
+          <motion.div
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.4, duration: 0.6 }}
+            className="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full"
+          />
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Programming Skills */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
           >
             <div className="flex items-center gap-3 mb-8">
               <Terminal className="w-5 h-5 text-primary" />
@@ -138,10 +162,10 @@ export const SkillsSection = () => {
 
           {/* Tools & Technologies */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
           >
             <div className="flex items-center gap-3 mb-8">
               <Layers className="w-5 h-5 text-accent" />
