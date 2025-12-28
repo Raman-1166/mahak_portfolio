@@ -104,10 +104,7 @@ export const AboutSection = () => {
               transition={{ delay: 0.2, duration: 0.6 }}
               className="text-lg text-muted-foreground leading-relaxed"
             >
-              I'm a dedicated Java Developer with a strong foundation in Core Java, 
-              Object-Oriented Programming, and software development principles. My journey 
-              in programming began with a fascination for building logical solutions to 
-              real-world problems.
+              I am a dedicated Java Developer with a strong foundation in Core Java, Object-Oriented Programming, and fundamental software development principles. I have hands-on experience working with Java AWT and Swing for building desktop applications, along with JDBC and MySQL for developing reliable, database-driven systems.
             </motion.p>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -116,10 +113,7 @@ export const AboutSection = () => {
               transition={{ delay: 0.3, duration: 0.6 }}
               className="text-lg text-muted-foreground leading-relaxed"
             >
-              With hands-on experience in Java AWT, Swing, JDBC, and MySQL, I specialize 
-              in creating desktop applications and database-driven systems. I believe in 
-              writing clean, efficient code that not only works but is also maintainable 
-              and scalable.
+              I focus on writing clean, efficient, and maintainable code that supports scalability and long-term project growth. I enjoy solving real-world problems through logical thinking and structured programming.
             </motion.p>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -127,10 +121,7 @@ export const AboutSection = () => {
               viewport={{ once: true }}
               transition={{ delay: 0.4, duration: 0.6 }}
               className="text-lg text-muted-foreground leading-relaxed"
-            >
-              Currently seeking opportunities to contribute to innovative projects and 
-              grow as a professional developer. I'm always eager to learn new technologies 
-              and take on challenging problems.
+            >Currently, I am seeking opportunities where I can contribute to meaningful and innovative projects, enhance my technical skills, and continue growing as a professional Java Developer while learning new technologies and tackling challenging problems.
             </motion.p>
           </motion.div>
 

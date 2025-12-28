@@ -1,17 +1,21 @@
 import { motion } from "framer-motion";
-import { 
-  Code2, 
-  Database, 
-  GitBranch, 
-  Layers, 
-  Layout, 
-  Shield, 
-  Terminal, 
-  Workflow 
+import {
+  Code2,
+  Database,
+  GitBranch,
+  Layers,
+  Layout,
+  Shield,
+  Terminal,
+  Workflow
 } from "lucide-react";
 
 const programmingSkills = [
-  { name: "Core Java", icon: Code2, level: 90 },
+  { name: "Core Java / Java Advanced", icon: Code2, level: 80 },
+  { name: "C / C++", icon: Code2, level: 75 },
+  { name: "Python", icon: Code2, level: 20 },
+  { name: "JavaScript", icon: Code2, level: 30 },
+  { name: "Html / CSS", icon: Code2, level: 50 },
   { name: "OOPs", icon: Layers, level: 95 },
   { name: "Exception Handling", icon: Shield, level: 85 },
   { name: "Collections Framework", icon: Workflow, level: 88 },
@@ -19,17 +23,17 @@ const programmingSkills = [
 
 const toolsAndTech = [
   { name: "Java AWT / Swing", icon: Layout, level: 85 },
-  { name: "JDBC", icon: Database, level: 80 },
-  { name: "MySQL", icon: Database, level: 82 },
-  { name: "Git & GitHub", icon: GitBranch, level: 78 },
+  { name: "JDBC", icon: Database, level: 70 },
+  { name: "MySQL", icon: Database, level: 60 },
+  { name: "Git & GitHub", icon: GitBranch, level: 40 },
 ];
 
-const SkillCard = ({ 
-  skill, 
-  index, 
-  category 
-}: { 
-  skill: { name: string; icon: React.ElementType; level: number }; 
+const SkillCard = ({
+  skill,
+  index,
+  category
+}: {
+  skill: { name: string; icon: React.ElementType; level: number };
   index: number;
   category: string;
 }) => {

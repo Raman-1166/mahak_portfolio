@@ -45,7 +45,7 @@ export const HeroSection = () => {
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Premium gradient background */}
       <div className="absolute inset-0 hero-gradient" />
-      
+
       {/* Animated gradient orbs */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
@@ -130,7 +130,7 @@ export const HeroSection = () => {
             className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-foreground mb-6"
           >
             Hi, I'm{" "}
-            <span className="gradient-text">Java Developer</span>
+            <span className="gradient-text">Raman Chourasiya</span>
           </motion.h1>
 
           {/* Title */}
@@ -177,7 +177,7 @@ export const HeroSection = () => {
               whileTap={{ scale: 0.98 }}
             >
               <Button variant="heroOutline" size="lg" asChild>
-                <a href="/resume.pdf" download>
+                <a href="/resume2.pdf" download>
                   <Download className="w-5 h-5" />
                   Download Resume
                 </a>

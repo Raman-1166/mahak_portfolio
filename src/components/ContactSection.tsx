@@ -6,20 +6,20 @@ const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "developer@example.com",
-    href: "mailto:developer@example.com",
+    value: "ramanchourasiya2005@gmail.com",
+    href: "mailto:ramanchourasiya2005@gmail.com",
   },
   {
     icon: Github,
     label: "GitHub",
-    value: "github.com/javadev",
-    href: "https://github.com",
+    value: "github.com/ramanchourasiya",
+    href: "https://github.com/dashboard",
   },
   {
     icon: Linkedin,
     label: "LinkedIn",
-    value: "linkedin.com/in/javadev",
-    href: "https://linkedin.com",
+    value: "linkedin.com/in/ramanchourasiya",
+    href: "https://www.linkedin.com/in/raman-chourasiya-b5577a327/",
   },
 ];
 
@@ -141,7 +141,7 @@ export const ContactSection = () => {
             transition={{ delay: 0.5, duration: 0.6 }}
             className="text-muted-foreground max-w-2xl mx-auto"
           >
-            I'm always open to discussing new opportunities, collaborations, 
+            I'm always open to discussing new opportunities, collaborations,
             or just having a chat about Java development.
           </motion.p>
         </motion.div>
@@ -163,7 +163,7 @@ export const ContactSection = () => {
           >
             <motion.div whileHover={{ scale: 1.08, y: -3 }} whileTap={{ scale: 0.98 }}>
               <Button variant="hero" size="lg" asChild className="shadow-lg shadow-primary/20">
-                <a href="mailto:developer@example.com">
+                <a href="mailto:ramanchourasiya2005@gmail.com">
                   <Mail className="w-5 h-5" />
                   Send Me an Email
                 </a>

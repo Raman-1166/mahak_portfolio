@@ -12,26 +12,29 @@ const projects = [
     icon: Gamepad2,
     tags: ["Java AWT", "Swing", "Game Dev", "Animation"],
     color: "from-primary to-blue-500",
+    github: "https://github.com/Raman-1166/Car-Dodge-Game-Java-AWT",
   },
   {
     id: 2,
-    title: "Student Management System",
+    title: "Student-Data-System",
     subtitle: "JDBC + MySQL",
     description:
       "Java application using JDBC and MySQL for CRUD operations. Complete student record management with data validation and search functionality.",
     icon: GraduationCap,
     tags: ["Java", "JDBC", "MySQL", "CRUD"],
     color: "from-accent to-purple-500",
+    github: "https://github.com/Raman-1166/Student-Data-System"
   },
   {
     id: 3,
-    title: "Finite Automata Simulator",
-    subtitle: "Theory of Computation",
+    title: "Campus Navigator Pro",
+    subtitle: "Smart Campus Navigation & Management Systemon",
     description:
-      "Java-based simulator for DFA/NFA validation. Visualizes state transitions and validates input strings against defined automata.",
+      "The platform provides an intuitive interface to explore buildings, departments, classrooms, and important facilities,especially for newcomers.",
     icon: Cpu,
-    tags: ["Java", "Algorithms", "TOC", "Simulator"],
+    tags: ["Web Application", "Student Project", "Smart Campus"],
     color: "from-green-500 to-teal-500",
+    github: "https://github.com/Raman-1166/campus-navigator-pro"
   },
 ];
 
@@ -55,7 +58,7 @@ const ProjectCard = ({
       <div className="glass-effect rounded-2xl overflow-hidden transition-all duration-500 hover:shadow-2xl hover:shadow-primary/15">
         {/* Gradient Header */}
         <div className={`h-1.5 bg-gradient-to-r ${project.color}`} />
-        
+
         <div className="p-8">
           {/* Icon and Title */}
           <div className="flex items-start gap-4 mb-6">
@@ -102,19 +105,29 @@ const ProjectCard = ({
 
           {/* Actions */}
           <div className="flex items-center gap-3">
-            <motion.div whileHover={{ scale: 1.08, y: -2 }} whileTap={{ scale: 0.95 }}>
-              <Button variant="outline" size="sm" className="gap-2 hover:shadow-lg hover:shadow-primary/10">
-                <Github className="w-4 h-4" />
-                View Code
-              </Button>
-            </motion.div>
-            <motion.div whileHover={{ scale: 1.08, y: -2 }} whileTap={{ scale: 0.95 }}>
-              <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground hover:text-primary">
-                <ExternalLink className="w-4 h-4" />
-                Demo
-              </Button>
-            </motion.div>
-          </div>
+  <motion.div
+    whileHover={{ scale: 1.08, y: -2 }}
+    whileTap={{ scale: 0.95 }}
+  >
+    <a
+      href={project.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-block"
+    >
+      <Button
+        variant="outline"
+        size="sm"
+        className="gap-2 hover:shadow-lg hover:shadow-primary/10"
+      >
+        <Github className="w-4 h-4" />
+        View Code
+      </Button>
+    </a>
+  </motion.div>
+</div>
+
+
         </div>
       </div>
     </motion.div>
@@ -196,7 +209,7 @@ export const ProjectsSection = () => {
             transition={{ delay: 0.5, duration: 0.6 }}
             className="text-muted-foreground max-w-2xl mx-auto"
           >
-            A collection of projects showcasing my Java development skills and 
+            A collection of projects showcasing my Java development skills and
             problem-solving abilities.
           </motion.p>
         </motion.div>

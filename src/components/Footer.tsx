@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 import { Code2, Heart, Github, Linkedin, Mail } from "lucide-react";
 
 const socialLinks = [
-  { icon: Github, href: "https://github.com", label: "GitHub" },
-  { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-  { icon: Mail, href: "mailto:developer@example.com", label: "Email" },
+  { icon: Github, href: "https://github.com/dashboard", label: "GitHub" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/raman-chourasiya-b5577a327/", label: "LinkedIn" },
+  { icon: Mail, href: "mailto:ramanchourasiya2005@gmail.com", label: "Email" },
 ];
 
 export const Footer = () => {
