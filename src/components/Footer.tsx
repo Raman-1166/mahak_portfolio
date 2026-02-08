@@ -25,7 +25,7 @@ export const Footer = () => {
             whileTap={{ scale: 0.95 }}
             className="flex items-center gap-2 text-foreground"
           >
-            <img src="/logo.png" alt="Logo" className="w-8 h-8 object-contain" />
+            <Code2 className="w-6 h-6 text-primary" />
             <span className="font-mono font-bold text-lg">
               <span className="gradient-text">Java</span>Dev
             </span>
