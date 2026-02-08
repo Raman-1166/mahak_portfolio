@@ -11,19 +11,19 @@ import {
 } from "lucide-react";
 
 const programmingSkills = [
-  { name: "Core Java / Java Advanced", icon: Code2, level: 80 },
-  { name: "C / C++", icon: Code2, level: 75 },
-  { name: "Python", icon: Code2, level: 20 },
-  { name: "JavaScript", icon: Code2, level: 30 },
-  { name: "Html / CSS", icon: Code2, level: 50 },
-  { name: "OOPs", icon: Layers, level: 95 },
-  { name: "Exception Handling", icon: Shield, level: 85 },
-  { name: "Collections Framework", icon: Workflow, level: 88 },
+  { name: "Core Java ", icon: Code2, level: 80 },
+  { name: "C / C++", icon: Code2, level: 80 },
+  { name: "Python", icon: Code2, level: 40 },
+  { name: "JavaScript", icon: Code2, level: 40 },
+  { name: "Html / CSS", icon: Code2, level: 70 },
+  { name: "OOPs", icon: Layers, level: 90 },
+  { name: "Exception Handling", icon: Shield, level: 80 },
+  { name: "Collections Framework", icon: Workflow, level: 30 },
 ];
 
 const toolsAndTech = [
-  { name: "Java AWT / Swing", icon: Layout, level: 85 },
-  { name: "JDBC", icon: Database, level: 70 },
+  { name: "Java AWT / Swing", icon: Layout, level: 70 },
+  { name: "JDBC", icon: Database, level: 50 },
   { name: "MySQL", icon: Database, level: 60 },
   { name: "Git & GitHub", icon: GitBranch, level: 40 },
 ];
