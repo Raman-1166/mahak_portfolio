@@ -177,7 +177,7 @@ export const HeroSection = () => {
               whileTap={{ scale: 0.98 }}
             >
               <Button variant="heroOutline" size="lg" asChild>
-                <a href="/resume2.pdf" download>
+                <a href="/resume-2.pdf" download>
                   <Download className="w-5 h-5" />
                   Download Resume
                 </a>
