@@ -58,16 +58,9 @@ export const Footer = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.4, duration: 0.6 }}
-            className="text-sm text-muted-foreground flex items-center gap-1"
+            className="text-sm text-muted-foreground"
           >
-            © {new Date().getFullYear()} Java Developer. Made with{" "}
-            <motion.span
-              animate={{ scale: [1, 1.25, 1] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-            >
-              <Heart className="w-4 h-4 text-destructive fill-destructive inline" />
-            </motion.span>{" "}
-            and Java
+            © {new Date().getFullYear()} Raman Chourasiya | Java Developer
           </motion.p>
         </div>
       </div>
