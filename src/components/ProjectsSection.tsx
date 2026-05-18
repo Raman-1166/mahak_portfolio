@@ -1,40 +1,43 @@
 import { motion } from "framer-motion";
-import { ExternalLink, Gamepad2, GraduationCap, Cpu, Github } from "lucide-react";
+import { ExternalLink, Cpu, Github, Activity, LayoutDashboard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const projects = [
   {
     id: 1,
-    title: "Car Dodge Game",
-    subtitle: "Java AWT",
+    title: "Smart Ward Management",
+    subtitle: "Java + Spring Boot + React",
     description:
-      "A 2D Java desktop game using AWT and Swing Timer with animations, collision detection, and sound. Features smooth gameplay mechanics and responsive controls.",
-    icon: Gamepad2,
-    tags: ["Java AWT", "Swing", "Game Dev", "Animation"],
+      "A comprehensive hospital management platform that optimizes ward allocation, tracks patient status in real-time, manages staff assignments, and handles citizen feedback.",
+    icon: Activity,
+    tags: ["Java", "Spring Boot", "React", "MySQL"],
     color: "from-primary to-blue-500",
-    github: "https://github.com/Raman-1166/Car-Dodge-Game-Java-AWT",
+    github: "https://github.com/Raman-1166/smart-ward-management",
+    demo: "https://smart-ward-management.onrender.com",
   },
   {
     id: 2,
-    title: "Student-Data-System",
-    subtitle: "JDBC + MySQL",
+    title: "Emergency Pay Dashboard",
+    subtitle: "React + Tailwind CSS",
     description:
-      "Java application using JDBC and MySQL for CRUD operations. Complete student record management with data validation and search functionality.",
-    icon: GraduationCap,
-    tags: ["Java", "JDBC", "MySQL", "CRUD"],
+      "An intuitive and responsive financial dashboard designed for tracking emergency compensation, managing secure payment flows, and generating real-time analytical reports.",
+    icon: LayoutDashboard,
+    tags: ["React", "Tailwind CSS", "Vite", "Dashboard"],
     color: "from-accent to-purple-500",
-    github: "https://github.com/Raman-1166/Student-Data-System"
+    github: "https://github.com/Raman-1166/EmergencyPay",
+    demo: "https://emergencypay-dashboard-5i2p.onrender.com",
   },
   {
     id: 3,
     title: "Campus Navigator Pro",
-    subtitle: "Smart Campus Navigation & Management Systemon",
+    subtitle: "Smart Campus Navigation",
     description:
-      "The platform provides an intuitive interface to explore buildings, departments, classrooms, and important facilities,especially for newcomers.",
+      "An interactive and intuitive navigation platform that maps campus buildings, departments, and facilities to enhance orientation and accessibility.",
     icon: Cpu,
-    tags: ["Web Application", "Student Project", "Smart Campus"],
+    tags: ["Web Application", "React", "Tailwind CSS"],
     color: "from-green-500 to-teal-500",
-    github: "https://github.com/Raman-1166/campus-navigator-pro"
+    github: "https://github.com/Raman-1166/campus-navigator-pro",
+    demo: "",
   },
 ];
 
@@ -105,27 +108,50 @@ const ProjectCard = ({
 
           {/* Actions */}
           <div className="flex items-center gap-3">
-  <motion.div
-    whileHover={{ scale: 1.08, y: -2 }}
-    whileTap={{ scale: 0.95 }}
-  >
-    <a
-      href={project.github}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-block"
-    >
-      <Button
-        variant="outline"
-        size="sm"
-        className="gap-2 hover:shadow-lg hover:shadow-primary/10"
-      >
-        <Github className="w-4 h-4" />
-        View Code
-      </Button>
-    </a>
-  </motion.div>
-</div>
+            <motion.div
+              whileHover={{ scale: 1.08, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block"
+              >
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="gap-2 hover:shadow-lg hover:shadow-primary/10"
+                >
+                  <Github className="w-4 h-4" />
+                  View Code
+                </Button>
+              </a>
+            </motion.div>
+
+            {project.demo && (
+              <motion.div
+                whileHover={{ scale: 1.08, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block"
+                >
+                  <Button
+                    variant="hero"
+                    size="sm"
+                    className="gap-2 hover:shadow-lg hover:shadow-primary/20 text-white"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    Live Demo
+                  </Button>
+                </a>
+              </motion.div>
+            )}
+          </div>
 
 
         </div>
