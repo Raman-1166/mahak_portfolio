@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ExternalLink, Cpu, Github, Activity, LayoutDashboard } from "lucide-react";
+import { ExternalLink, Cpu, Github, Activity, LayoutDashboard, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const projects = [
@@ -29,15 +29,15 @@ const projects = [
   },
   {
     id: 3,
-    title: "Campus Navigator Pro",
-    subtitle: "Smart Campus Navigation",
+    title: "Smart Study Planner",
+    subtitle: "React + Tailwind CSS",
     description:
-      "An interactive and intuitive navigation platform that maps campus buildings, departments, and facilities to enhance orientation and accessibility.",
-    icon: Cpu,
-    tags: ["Web Application", "React", "Tailwind CSS"],
+      "An intelligent study planner designed to help students organize study tasks, schedule sessions, track subject progress, and boost productivity with customized learning tools.",
+    icon: BookOpen,
+    tags: ["React", "Tailwind CSS", "Vite", "Productivity"],
     color: "from-green-500 to-teal-500",
-    github: "https://github.com/Raman-1166/campus-navigator-pro",
-    demo: "",
+    github: "https://github.com/Raman-1166/smart-study-planner",
+    demo: "https://smart-study-planner-rho-two.vercel.app/",
   },
 ];
 
