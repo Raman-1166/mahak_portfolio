@@ -1,69 +1,77 @@
-import { motion } from "framer-motion";
-import { Code2, Heart, Github, Linkedin, Mail } from "lucide-react";
+import { motion } from 'framer-motion';
+import { Github, Linkedin, Mail, Code2, ArrowUp } from 'lucide-react';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
-const socialLinks = [
-  { icon: Github, href: "https://github.com/dashboard", label: "GitHub" },
-  { icon: Linkedin, href: "https://www.linkedin.com/in/raman-chourasiya-b5577a327/", label: "LinkedIn" },
-  { icon: Mail, href: "mailto:ramanchourasiya2005@gmail.com", label: "Email" },
+const SOCIAL_LINKS = [
+  {
+    icon: Github,
+    href: 'https://github.com/Raman-1166',
+    label: 'GitHub profile',
+  },
+  {
+    icon: Linkedin,
+    href: 'https://www.linkedin.com/in/raman-chourasiya-b5577a327/',
+    label: 'LinkedIn profile',
+  },
+  {
+    icon: Mail,
+    href: 'mailto:ramanchourasiya2005@gmail.com',
+    label: 'Send email',
+  },
 ];
 
-export const Footer = () => {
-  return (
-    <motion.footer
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-      className="glass-effect border-t border-border/30 py-12"
-    >
-      <div className="container mx-auto px-4 sm:px-6">
-        <div className="flex flex-col items-center gap-6">
-          {/* Logo */}
-          <motion.a
-            href="#"
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.95 }}
-            className="flex items-center gap-2 text-foreground"
-          >
-            <Code2 className="w-6 h-6 text-primary" />
-            <span className="font-mono font-bold text-lg">
-              <span className="gradient-text">Java</span>Dev
-            </span>
-          </motion.a>
+export function Footer() {
+  const prefersReduced = useReducedMotion();
 
-          {/* Social Links */}
-          <div className="flex items-center gap-4">
-            {socialLinks.map((link, index) => (
-              <motion.a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
-                whileHover={{ y: -5, scale: 1.15 }}
-                whileTap={{ scale: 0.95 }}
-                className="w-10 h-10 rounded-lg bg-muted/30 flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-300"
-              >
-                <link.icon className="w-5 h-5" />
-              </motion.a>
-            ))}
+  return (
+    <footer className="border-t border-border/40 py-10">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+          {/* Logo / brand */}
+          <div className="flex items-center gap-2 font-mono font-bold">
+            <div className="w-6 h-6 rounded bg-primary/15 border border-primary/25 flex items-center justify-center">
+              <Code2 className="w-3.5 h-3.5 text-primary" />
+            </div>
+            <span>
+              <span className="text-primary">RC</span>
+              <span className="text-muted-foreground font-light">.dev</span>
+            </span>
           </div>
 
           {/* Copyright */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-            className="text-sm text-muted-foreground"
-          >
-            © {new Date().getFullYear()} Raman Chourasiya | Java Developer
-          </motion.p>
+          <p className="text-sm text-muted-foreground text-center">
+            © {new Date().getFullYear()} Raman Chourasiya. Built with React + Framer Motion.
+          </p>
+
+          {/* Social + back-to-top */}
+          <div className="flex items-center gap-3">
+            {SOCIAL_LINKS.map(({ icon: Icon, href, label }) => (
+              <motion.a
+                key={label}
+                href={href}
+                target={href.startsWith('mailto') ? undefined : '_blank'}
+                rel="noopener noreferrer"
+                whileHover={prefersReduced ? {} : { scale: 1.12, y: -2 }}
+                whileTap={prefersReduced ? {} : { scale: 0.95 }}
+                className="w-8 h-8 rounded-lg border border-border/40 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/30 transition-all duration-200"
+                aria-label={label}
+              >
+                <Icon className="w-3.5 h-3.5" />
+              </motion.a>
+            ))}
+
+            <motion.a
+              href="#hero"
+              whileHover={prefersReduced ? {} : { scale: 1.12, y: -2 }}
+              whileTap={prefersReduced ? {} : { scale: 0.95 }}
+              className="w-8 h-8 rounded-lg border border-border/40 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/30 transition-all duration-200"
+              aria-label="Back to top"
+            >
+              <ArrowUp className="w-3.5 h-3.5" />
+            </motion.a>
+          </div>
         </div>
       </div>
-    </motion.footer>
+    </footer>
   );
-};
+}

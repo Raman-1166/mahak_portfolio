@@ -1,195 +1,168 @@
-import { motion } from "framer-motion";
-import {
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Code2, Layers, Cpu, Database } from 'lucide-react';
+import { skillCategories } from '@/data/skills';
+import { projects } from '@/data/projects';
+import { RevealOnScroll } from '@/components/motion/RevealOnScroll';
+import { TextReveal } from '@/components/motion/TextReveal';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+
+const EASING = [0.22, 1, 0.36, 1];
+
+const ICON_MAP: Record<string, React.ElementType> = {
   Code2,
-  Database,
-  GitBranch,
   Layers,
-  Layout,
-  Shield,
-  Terminal,
-  Workflow
-} from "lucide-react";
-
-const programmingSkills = [
-  { name: "Core Java ", icon: Code2, level: 80 },
-  { name: "C / C++", icon: Code2, level: 80 },
-  { name: "Python", icon: Code2, level: 40 },
-  { name: "JavaScript", icon: Code2, level: 40 },
-  { name: "Html / CSS", icon: Code2, level: 70 },
-  { name: "OOPs", icon: Layers, level: 90 },
-  { name: "Exception Handling", icon: Shield, level: 80 },
-  { name: "Collections Framework", icon: Workflow, level: 30 },
-];
-
-const toolsAndTech = [
-  { name: "Java AWT / Swing", icon: Layout, level: 70 },
-  { name: "JDBC", icon: Database, level: 50 },
-  { name: "MySQL", icon: Database, level: 60 },
-  { name: "Git & GitHub", icon: GitBranch, level: 40 },
-];
-
-const SkillCard = ({
-  skill,
-  index,
-  category
-}: {
-  skill: { name: string; icon: React.ElementType; level: number };
-  index: number;
-  category: string;
-}) => {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 40, scale: 0.95 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.6, delay: index * 0.12, ease: [0.4, 0, 0.2, 1] }}
-      whileHover={{ y: -10, scale: 1.02 }}
-      className="group glass-effect rounded-xl p-6 transition-all duration-400 hover:shadow-xl hover:shadow-primary/15"
-    >
-      <div className="flex items-start gap-4">
-        <motion.div
-          whileHover={{ rotate: 15, scale: 1.15 }}
-          transition={{ type: "spring", stiffness: 400, damping: 15 }}
-          className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center flex-shrink-0 group-hover:from-primary/30 group-hover:to-accent/30 transition-all duration-400"
-        >
-          <skill.icon className="w-6 h-6 text-primary" />
-        </motion.div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-foreground mb-3 truncate">{skill.name}</h3>
-          <div className="relative">
-            <div className="h-2 bg-muted/50 rounded-full overflow-hidden">
-              <motion.div
-                initial={{ width: 0 }}
-                whileInView={{ width: `${skill.level}%` }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.2, delay: 0.4 + index * 0.12, ease: [0.4, 0, 0.2, 1] }}
-                className="h-full bg-gradient-to-r from-primary to-accent rounded-full"
-              />
-            </div>
-            <motion.span
-              initial={{ opacity: 0, y: 5 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 1 + index * 0.12 }}
-              className="absolute right-0 -top-6 text-xs text-muted-foreground font-mono"
-            >
-              {skill.level}%
-            </motion.span>
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
+  Cpu,
+  Database,
 };
 
-export const SkillsSection = () => {
+export function SkillsSection() {
+  const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
+  const prefersReduced = useReducedMotion();
+
+  const highlightedProjects = hoveredSkill
+    ? (skillCategories
+        .flatMap((c) => c.skills)
+        .find((s) => s.name === hoveredSkill)?.projectIds ?? [])
+    : [];
+
   return (
-    <section id="skills" className="py-24 relative overflow-hidden">
-      {/* Premium background decoration */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.5 }}
-          className="absolute top-1/4 -right-40 w-80 h-80 bg-primary/8 rounded-full blur-[100px]"
+    <section id="skills" className="py-24 lg:py-32 relative overflow-hidden">
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-border/60 to-transparent" />
+
+      <div className="container mx-auto px-4 sm:px-6">
+        {/* Header */}
+        <RevealOnScroll className="mb-4">
+          <p className="font-mono text-primary text-sm tracking-widest uppercase">
+            // Skills
+          </p>
+        </RevealOnScroll>
+
+        <TextReveal
+          text="Technical toolkit"
+          as="h2"
+          className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-foreground mb-4"
+          delay={0.1}
         />
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.5, delay: 0.3 }}
-          className="absolute bottom-1/4 -left-40 w-80 h-80 bg-accent/8 rounded-full blur-[100px]"
-        />
-      </div>
 
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-          className="text-center mb-16"
-        >
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="inline-block font-mono text-primary text-sm mb-4"
-          >
-            // My Skills
-          </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-3xl sm:text-4xl font-bold text-foreground mb-4"
-          >
-            Technical Expertise
-          </motion.h2>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-            className="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full"
-          />
-        </motion.div>
+        <RevealOnScroll delay={0.2} className="mb-16">
+          <p className="text-muted-foreground max-w-xl">
+            Hover a skill to see which projects it was applied in.
+          </p>
+        </RevealOnScroll>
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Programming Skills */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
-          >
-            <div className="flex items-center gap-3 mb-8">
-              <Terminal className="w-5 h-5 text-primary" />
-              <h3 className="text-xl font-semibold text-foreground">
-                Programming Skills
-              </h3>
-            </div>
-            <div className="space-y-4">
-              {programmingSkills.map((skill, index) => (
-                <SkillCard
-                  key={skill.name}
-                  skill={skill}
-                  index={index}
-                  category="programming"
-                />
-              ))}
-            </div>
-          </motion.div>
+        <div className="grid md:grid-cols-2 gap-8">
+          {skillCategories.map((cat, catIdx) => {
+            const Icon = ICON_MAP[cat.icon] ?? Code2;
+            return (
+              <motion.div
+                key={cat.category}
+                initial={prefersReduced ? {} : { opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.55, delay: catIdx * 0.1, ease: EASING }}
+                className="rounded-2xl border border-border/50 bg-card/40 backdrop-blur-sm p-6 space-y-5"
+              >
+                {/* Category header */}
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
+                    <Icon className="w-4 h-4 text-primary" />
+                  </div>
+                  <h3 className="font-semibold text-foreground text-sm">{cat.category}</h3>
+                </div>
 
-          {/* Tools & Technologies */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
-          >
-            <div className="flex items-center gap-3 mb-8">
-              <Layers className="w-5 h-5 text-accent" />
-              <h3 className="text-xl font-semibold text-foreground">
-                Tools & Technologies
-              </h3>
-            </div>
-            <div className="space-y-4">
-              {toolsAndTech.map((skill, index) => (
-                <SkillCard
-                  key={skill.name}
-                  skill={skill}
-                  index={index}
-                  category="tools"
-                />
-              ))}
-            </div>
-          </motion.div>
+                {/* Skill tags */}
+                <div className="flex flex-wrap gap-2">
+                  {cat.skills.map((skill, sIdx) => {
+                    const isHighlighted =
+                      hoveredSkill === skill.name ||
+                      (hoveredSkill !== null && highlightedProjects.length === 0);
+                    const isDimmed =
+                      hoveredSkill !== null && hoveredSkill !== skill.name;
+
+                    return (
+                      <motion.span
+                        key={skill.name}
+                        initial={prefersReduced ? {} : { opacity: 0, scale: 0.85 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{
+                          delay: catIdx * 0.1 + sIdx * 0.04,
+                          duration: 0.35,
+                          ease: EASING,
+                        }}
+                        className="inline-block"
+                      >
+                        <motion.button
+                          onMouseEnter={() => setHoveredSkill(skill.name)}
+                          onMouseLeave={() => setHoveredSkill(null)}
+                          onFocus={() => setHoveredSkill(skill.name)}
+                          onBlur={() => setHoveredSkill(null)}
+                          animate={
+                            prefersReduced
+                              ? {}
+                              : {
+                                  opacity: isDimmed ? 0.35 : 1,
+                                  scale: hoveredSkill === skill.name ? 1.06 : 1,
+                                }
+                          }
+                          transition={{ duration: 0.15 }}
+                          className={`px-3 py-1.5 rounded-lg border text-xs font-mono transition-all duration-200 cursor-default focus:outline-none focus:ring-2 focus:ring-primary/40 ${
+                            hoveredSkill === skill.name
+                              ? 'border-primary/60 bg-primary/12 text-primary'
+                              : 'border-border/50 bg-muted/20 text-muted-foreground hover:border-primary/30 hover:text-foreground'
+                          }`}
+                          aria-label={
+                            skill.projectIds.length > 0
+                              ? `${skill.name} — used in ${skill.projectIds.length} project${skill.projectIds.length > 1 ? 's' : ''}`
+                              : skill.name
+                          }
+                        >
+                          {skill.name}
+                          {skill.projectIds.length > 0 && (
+                            <span className="ml-1.5 opacity-50">·{skill.projectIds.length}</span>
+                          )}
+                        </motion.button>
+                      </motion.span>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
+
+        {/* Project highlight tooltip */}
+        <AnimatePresence>
+          {hoveredSkill && highlightedProjects.length > 0 && (
+            <motion.div
+              initial={prefersReduced ? {} : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReduced ? {} : { opacity: 0, y: 8 }}
+              transition={{ duration: 0.2 }}
+              className="mt-8 p-4 rounded-xl border border-primary/20 bg-primary/5 backdrop-blur-sm"
+            >
+              <p className="text-xs font-mono text-muted-foreground mb-3">
+                <span className="text-primary">{hoveredSkill}</span> used in:
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {highlightedProjects.map((pid) => {
+                  const proj = projects.find((p) => p.id === pid);
+                  return proj ? (
+                    <a
+                      key={pid}
+                      href="#projects"
+                      className="px-3 py-1.5 rounded-lg border border-border/50 bg-card/60 text-xs font-medium text-foreground hover:border-primary/40 transition-colors duration-200"
+                    >
+                      {proj.title}
+                    </a>
+                  ) : null;
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );
-};
+}

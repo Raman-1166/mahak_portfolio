@@ -1,162 +1,95 @@
-import { motion } from "framer-motion";
-import { Code, Coffee, Sparkles, Target } from "lucide-react";
+import { motion } from 'framer-motion';
+import { MapPin, GraduationCap, Briefcase, Zap } from 'lucide-react';
+import { RevealOnScroll } from '@/components/motion/RevealOnScroll';
+import { TextReveal } from '@/components/motion/TextReveal';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
-const highlights = [
-  {
-    icon: Code,
-    title: "Clean Code",
-    description: "Writing maintainable, readable code following best practices",
-  },
-  {
-    icon: Target,
-    title: "Problem Solver",
-    description: "Tackling complex challenges with efficient algorithms",
-  },
-  {
-    icon: Coffee,
-    title: "Java Enthusiast",
-    description: "Deep expertise in Core Java and JVM internals",
-  },
-  {
-    icon: Sparkles,
-    title: "Quick Learner",
-    description: "Constantly exploring new technologies and frameworks",
-  },
+const EASING = [0.22, 1, 0.36, 1];
+
+const SNAPSHOT = [
+  { icon: Briefcase, label: 'Role', value: 'Java & Full-Stack Developer' },
+  { icon: GraduationCap, label: 'Education', value: 'TODO: Add your degree' },
+  { icon: MapPin, label: 'Location', value: 'India' },
+  { icon: Zap, label: 'Focus', value: 'Spring Boot · React · MySQL' },
 ];
 
-export const AboutSection = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 },
-    },
-  };
+export function AboutSection() {
+  const prefersReduced = useReducedMotion();
 
   return (
-    <section id="about" className="py-24 section-gradient relative overflow-hidden">
-      {/* Background elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 0.3 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
-          className="absolute -top-40 -right-40 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px]"
-        />
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 0.2 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="absolute -bottom-40 -left-40 w-[400px] h-[400px] bg-accent/5 rounded-full blur-[100px]"
-        />
-      </div>
+    <section id="about" className="py-24 lg:py-32 relative overflow-hidden">
+      {/* Subtle section separator glow */}
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-border/60 to-transparent" />
 
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-          className="text-center mb-16"
-        >
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="inline-block font-mono text-primary text-sm mb-4"
-          >
-            // About Me
-          </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-3xl sm:text-4xl font-bold text-foreground mb-4"
-          >
-            Passionate Java Developer
-          </motion.h2>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-            className="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full"
-          />
-        </motion.div>
+      <div className="container mx-auto px-4 sm:px-6">
+        {/* Section label */}
+        <RevealOnScroll className="mb-4">
+          <p className="font-mono text-primary text-sm tracking-widest uppercase">
+            // About
+          </p>
+        </RevealOnScroll>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Text Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -60 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-            className="space-y-6"
-          >
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-              className="text-lg text-muted-foreground leading-relaxed"
-            >
-              I am a dedicated Java Developer with a strong foundation in Core Java, Object-Oriented Programming, and fundamental software development principles. I have hands-on experience working with Java AWT and Swing for building desktop applications, along with JDBC and MySQL for developing reliable, database-driven systems.
-            </motion.p>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="text-lg text-muted-foreground leading-relaxed"
-            >
-              I focus on writing clean, efficient, and maintainable code that supports scalability and long-term project growth. I enjoy solving real-world problems through logical thinking and structured programming.
-            </motion.p>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-              className="text-lg text-muted-foreground leading-relaxed"
-            >Currently, I am seeking opportunities where I can contribute to meaningful and innovative projects, enhance my technical skills, and continue growing as a professional Java Developer while learning new technologies and tackling challenging problems.
-            </motion.p>
-          </motion.div>
+        <div className="grid lg:grid-cols-[1fr_380px] gap-12 lg:gap-20 items-start">
+          {/* Left — Bio */}
+          <div className="space-y-8">
+            <TextReveal
+              text="Passionate about building things that matter"
+              as="h2"
+              className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-foreground leading-tight"
+              delay={0.1}
+              staggerDelay={0.04}
+            />
 
-          {/* Highlights Grid */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-            className="grid sm:grid-cols-2 gap-4"
-          >
-            {highlights.map((item, index) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 40, scale: 0.95 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.6, delay: 0.1 * index, ease: [0.4, 0, 0.2, 1] }}
-                whileHover={{ y: -8, scale: 1.02 }}
-                className="glass-effect rounded-xl p-6 transition-all duration-300 hover:shadow-xl hover:shadow-primary/10"
-              >
-                <motion.div
-                  whileHover={{ rotate: 10, scale: 1.15 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                  className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center mb-4"
-                >
-                  <item.icon className="w-6 h-6 text-primary" />
-                </motion.div>
-                <h3 className="font-semibold text-foreground mb-2">{item.title}</h3>
-                <p className="text-sm text-muted-foreground">{item.description}</p>
-              </motion.div>
-            ))}
-          </motion.div>
+            <div className="space-y-5">
+              {[
+                `I'm a dedicated Java Developer with a strong foundation in Core Java, Object-Oriented Programming, and modern software development principles. I've built desktop applications with Java AWT & Swing, and database-driven systems with JDBC and MySQL.`,
+                `On the frontend, I work with React and Tailwind CSS to build interfaces that are as thoughtfully designed as the systems behind them — including a full-stack hospital management platform used for real ward tracking.`,
+                `I'm currently seeking opportunities where I can contribute to meaningful projects, grow alongside strong engineering teams, and continue pushing what I can build.`,
+              ].map((para, i) => (
+                <RevealOnScroll key={i} delay={i * 0.1}>
+                  <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+                    {para}
+                  </p>
+                </RevealOnScroll>
+              ))}
+            </div>
+          </div>
+
+          {/* Right — Snapshot card */}
+          <RevealOnScroll delay={0.2}>
+            <div className="rounded-2xl border border-border/50 bg-card/40 backdrop-blur-sm overflow-hidden">
+              <div className="px-6 py-4 border-b border-border/40 flex items-center gap-2">
+                <div className="w-2 h-2 rounded-full bg-primary" />
+                <span className="font-mono text-xs text-muted-foreground">
+                  snapshot.json
+                </span>
+              </div>
+              <div className="p-6 space-y-5">
+                {SNAPSHOT.map(({ icon: Icon, label, value }, i) => (
+                  <motion.div
+                    key={label}
+                    initial={prefersReduced ? {} : { opacity: 0, x: 12 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.3 + i * 0.1, duration: 0.5, ease: EASING }}
+                    className="flex items-start gap-3"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 mt-0.5">
+                      <Icon className="w-4 h-4 text-primary" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground font-mono mb-0.5">
+                        {label}
+                      </p>
+                      <p className="text-sm text-foreground font-medium">{value}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </RevealOnScroll>
         </div>
       </div>
     </section>
   );
-};
+}

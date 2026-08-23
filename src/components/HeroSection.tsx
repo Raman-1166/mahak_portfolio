@@ -1,209 +1,211 @@
-import { motion, type Easing } from "framer-motion";
-import { ArrowDown, Download, FolderOpen } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { motion } from 'framer-motion';
+import { ArrowDown, Github, Linkedin, Mail, Sparkles } from 'lucide-react';
+import { TextReveal } from '@/components/motion/TextReveal';
+import { MagneticButton } from '@/components/motion/MagneticButton';
+import { Terminal } from '@/components/Terminal';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
-export const HeroSection = () => {
-  const easeOut: Easing = [0.4, 0, 0.2, 1];
+const EASING = [0.22, 1, 0.36, 1];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.5,
-      },
-    },
-  };
+const TERMINAL_LINES = [
+  '$ whoami',
+  'Raman Chourasiya — Java & Full-Stack Developer',
+  '$ cat status.txt',
+  'Open to opportunities · Building real things',
+  '$ ls skills/',
+  'Java  Spring-Boot  React  MySQL  OOP  REST-APIs',
+];
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: easeOut,
-      },
-    },
-  };
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay, ease: EASING },
+});
 
-  const buttonVariants = {
-    hidden: { opacity: 0, y: 30, scale: 0.9 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        duration: 0.6,
-        ease: easeOut,
-      },
-    },
-  };
+export function HeroSection() {
+  const prefersReduced = useReducedMotion();
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Premium gradient background */}
-      <div className="absolute inset-0 hero-gradient" />
-
-      {/* Animated gradient orbs */}
-      <div className="absolute inset-0 overflow-hidden">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{
-            opacity: [0.2, 0.4, 0.2],
-            scale: [1, 1.3, 1],
-            x: [0, 30, 0],
-            y: [0, -20, 0],
-          }}
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute top-10 left-[10%] w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px]"
-        />
-        <motion.div
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{
-            opacity: [0.15, 0.3, 0.15],
-            scale: [1.2, 1, 1.2],
-            x: [0, -40, 0],
-            y: [0, 30, 0],
-          }}
-          transition={{
-            duration: 15,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute bottom-10 right-[10%] w-[600px] h-[600px] bg-accent/10 rounded-full blur-[120px]"
-        />
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{
-            opacity: [0.1, 0.2, 0.1],
-            scale: [1, 1.1, 1],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 2,
-          }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-br from-primary/5 to-accent/5 rounded-full blur-[100px]"
-        />
-      </div>
-
-      {/* Subtle grid pattern overlay */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 2, delay: 0.5 }}
-        className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:80px_80px]"
+    <section
+      id="hero"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16"
+    >
+      {/* Subtle grid */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: `
+            linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)
+          `,
+          backgroundSize: '72px 72px',
+        }}
       />
 
+      {/* Ambient glow — barely visible */}
+      {!prefersReduced && (
+        <>
+          <motion.div
+            animate={{ scale: [1, 1.15, 1], opacity: [0.12, 0.22, 0.12] }}
+            transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute -top-32 left-[15%] w-[600px] h-[600px] bg-primary/10 rounded-full blur-[140px] pointer-events-none"
+          />
+          <motion.div
+            animate={{ scale: [1.1, 1, 1.1], opacity: [0.08, 0.16, 0.08] }}
+            transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
+            className="absolute bottom-0 right-[10%] w-[500px] h-[500px] bg-violet-500/8 rounded-full blur-[140px] pointer-events-none"
+          />
+        </>
+      )}
+
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="text-center max-w-4xl mx-auto"
-        >
-          {/* Badge */}
-          <motion.div
-            variants={itemVariants}
-            className="inline-flex items-center gap-2 glass-effect rounded-full px-5 py-2.5 mb-8"
-          >
-            <motion.span
-              animate={{ scale: [1, 1.2, 1], opacity: [1, 0.7, 1] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              className="w-2 h-2 bg-green-500 rounded-full"
-            />
-            <span className="text-sm text-muted-foreground font-mono">
-              Available for opportunities
-            </span>
-          </motion.div>
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center max-w-6xl mx-auto">
+          {/* Left — Text */}
+          <div className="space-y-8">
+            {/* Status badge */}
+            <motion.div {...(prefersReduced ? {} : fadeUp(0.3))}>
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-green-500/25 bg-green-500/8 backdrop-blur-sm">
+                <motion.span
+                  animate={prefersReduced ? {} : { scale: [1, 1.3, 1], opacity: [1, 0.6, 1] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                  className="w-2 h-2 bg-green-500 rounded-full shrink-0"
+                />
+                <span className="text-sm text-green-400 font-mono">
+                  Open to opportunities
+                </span>
+              </div>
+            </motion.div>
 
-          {/* Name */}
-          <motion.h1
-            variants={itemVariants}
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-foreground mb-6"
-          >
-            Hi, I'm{" "}
-            <span className="gradient-text">Raman Chourasiya</span>
-          </motion.h1>
+            {/* Greeting + name */}
+            <div className="space-y-3">
+              <motion.p
+                {...(prefersReduced ? {} : fadeUp(0.4))}
+                className="text-muted-foreground font-mono text-sm tracking-widest uppercase"
+              >
+                Hello, I'm
+              </motion.p>
 
-          {/* Title */}
-          <motion.p
-            variants={itemVariants}
-            className="text-xl sm:text-2xl text-muted-foreground mb-4 font-mono"
-          >
-            <span className="text-primary">Java Developer</span>{" "}
-            <span className="text-border/60">|</span>{" "}
-            <span>Core Java</span>{" "}
-            <span className="text-border/60">|</span>{" "}
-            <span>OOPs</span>
-          </motion.p>
+              <TextReveal
+                text="Raman Chourasiya"
+                as="h1"
+                className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold text-foreground leading-[1.05] tracking-tight"
+                delay={0.5}
+                staggerDelay={0.05}
+              />
 
-          {/* Tagline */}
-          <motion.p
-            variants={itemVariants}
-            className="text-lg text-muted-foreground max-w-2xl mx-auto mb-12"
-          >
-            Building robust, scalable applications with clean code and modern Java practices.
-            Passionate about creating efficient solutions that make a difference.
-          </motion.p>
+              <motion.div {...(prefersReduced ? {} : fadeUp(0.9))}>
+                <p className="text-xl sm:text-2xl text-muted-foreground font-medium">
+                  Java Developer{' '}
+                  <span className="text-primary">·</span>{' '}
+                  Full-Stack Enthusiast
+                </p>
+              </motion.div>
+            </div>
 
-          {/* CTA Buttons */}
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            <motion.div
-              variants={buttonVariants}
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.98 }}
+            {/* Value prop */}
+            <motion.p
+              {...(prefersReduced ? {} : fadeUp(1.0))}
+              className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-lg"
             >
-              <Button variant="hero" size="lg" asChild className="shadow-lg shadow-primary/20">
-                <a href="#projects">
-                  <FolderOpen className="w-5 h-5" />
+              Building robust, scalable applications with clean Java code and modern
+              React frontends — focused on solving real problems, not just writing features.
+            </motion.p>
+
+            {/* CTAs */}
+            <motion.div
+              {...(prefersReduced ? {} : fadeUp(1.1))}
+              className="flex flex-wrap items-center gap-4"
+            >
+              <MagneticButton>
+                <motion.a
+                  href="#projects"
+                  whileHover={prefersReduced ? {} : { scale: 1.03, y: -2 }}
+                  whileTap={prefersReduced ? {} : { scale: 0.97 }}
+                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold shadow-lg shadow-primary/25 hover:bg-primary/90 transition-colors duration-200"
+                >
+                  <Sparkles className="w-4 h-4" />
                   View Projects
-                </a>
-              </Button>
+                </motion.a>
+              </MagneticButton>
+
+              <MagneticButton>
+                <motion.a
+                  href="/resume.pdf"
+                  download
+                  whileHover={prefersReduced ? {} : { scale: 1.03, y: -2 }}
+                  whileTap={prefersReduced ? {} : { scale: 0.97 }}
+                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl border border-border/60 text-foreground font-semibold hover:bg-muted/30 hover:border-border transition-all duration-200"
+                >
+                  Resume ↗
+                </motion.a>
+              </MagneticButton>
             </motion.div>
+
+            {/* Social links */}
             <motion.div
-              variants={buttonVariants}
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.98 }}
+              {...(prefersReduced ? {} : fadeUp(1.2))}
+              className="flex items-center gap-3"
             >
-              <Button variant="heroOutline" size="lg" asChild>
-                <a href="/resume.pdf" download>
-                  <Download className="w-5 h-5" />
-                  Download Resume
-                </a>
-              </Button>
+              {[
+                { icon: Github, href: 'https://github.com/Raman-1166', label: 'GitHub' },
+                {
+                  icon: Linkedin,
+                  href: 'https://www.linkedin.com/in/raman-chourasiya-b5577a327/',
+                  label: 'LinkedIn',
+                },
+                { icon: Mail, href: 'mailto:ramanchourasiya2005@gmail.com', label: 'Email' },
+              ].map(({ icon: Icon, href, label }) => (
+                <motion.a
+                  key={label}
+                  href={href}
+                  target={href.startsWith('mailto') ? undefined : '_blank'}
+                  rel="noopener noreferrer"
+                  whileHover={prefersReduced ? {} : { scale: 1.12, y: -2 }}
+                  whileTap={prefersReduced ? {} : { scale: 0.95 }}
+                  className="w-10 h-10 rounded-lg border border-border/40 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/30 hover:bg-primary/5 transition-all duration-200"
+                  aria-label={label}
+                >
+                  <Icon className="w-4.5 h-4.5" />
+                </motion.a>
+              ))}
             </motion.div>
+          </div>
+
+          {/* Right — Terminal */}
+          <motion.div
+            {...(prefersReduced ? {} : {
+              initial: { opacity: 0, x: 30 },
+              animate: { opacity: 1, x: 0 },
+              transition: { duration: 0.8, delay: 1.0, ease: EASING },
+            })}
+            className="hidden lg:block"
+          >
+            <Terminal
+              lines={TERMINAL_LINES}
+              typingSpeed={40}
+              className="shadow-2xl shadow-black/40"
+            />
           </motion.div>
-        </motion.div>
+        </div>
 
         {/* Scroll indicator */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={prefersReduced ? {} : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2, duration: 0.8 }}
+          transition={{ delay: 2.2, duration: 0.6 }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2"
         >
           <motion.a
             href="#about"
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-            className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors duration-300"
+            animate={prefersReduced ? {} : { y: [0, 8, 0] }}
+            transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
+            className="flex flex-col items-center gap-2 text-muted-foreground/50 hover:text-muted-foreground transition-colors duration-300"
+            aria-label="Scroll to About section"
           >
-            <span className="text-xs font-mono tracking-wider">Scroll</span>
-            <ArrowDown className="w-4 h-4" />
+            <ArrowDown className="w-5 h-5" />
           </motion.a>
         </motion.div>
       </div>
     </section>
   );
-};
+}

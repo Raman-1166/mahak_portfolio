@@ -1,124 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
-
+/* ─── Design Tokens ─────────────────────────────────────────────────────── */
 @layer base {
+  /* Light theme (applied via next-themes when toggled) */
   :root {
-    --background: 225 25% 4%;
-    --foreground: 210 40% 98%;
+    --background: 210 20% 98%;
+    --foreground: 222 28% 8%;
 
-    --card: 225 25% 7%;
-    --card-foreground: 210 40% 98%;
+    --card: 210 20% 95%;
+    --card-foreground: 222 28% 8%;
 
-    --popover: 225 25% 7%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 210 20% 95%;
+    --popover-foreground: 222 28% 8%;
 
-    --primary: 199 89% 48%;
-    --primary-foreground: 225 25% 4%;
+    --primary: 199 89% 44%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 225 25% 10%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 210 15% 90%;
+    --secondary-foreground: 222 28% 8%;
 
-    --muted: 225 20% 14%;
-    --muted-foreground: 215 20% 60%;
+    --muted: 210 15% 90%;
+    --muted-foreground: 215 15% 45%;
 
-    --accent: 262 83% 58%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 199 89% 44%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 225 20% 16%;
-    --input: 225 20% 16%;
-    --ring: 199 89% 48%;
+    --border: 210 15% 84%;
+    --input: 210 15% 84%;
+    --ring: 199 89% 44%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
+  }
 
-    /* Premium gradient tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(199 89% 48%) 0%, hsl(262 83% 58%) 100%);
-    --gradient-premium: linear-gradient(135deg, hsl(225 25% 4%) 0%, hsl(225 30% 8%) 25%, hsl(230 35% 12%) 50%, hsl(255 25% 10%) 75%, hsl(225 25% 4%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(225 25% 9%) 0%, hsl(225 25% 6%) 100%);
-    --gradient-hero: radial-gradient(ellipse at 50% 0%, hsl(225 30% 12%) 0%, hsl(225 25% 4%) 60%);
-    --gradient-section: linear-gradient(180deg, hsl(225 25% 6%) 0%, hsl(225 25% 4%) 100%);
-    
-    --shadow-glow: 0 0 60px hsl(199 89% 48% / 0.15);
-    --shadow-glow-accent: 0 0 60px hsl(262 83% 58% / 0.15);
-    --shadow-card: 0 8px 32px hsl(0 0% 0% / 0.4);
-    --shadow-card-hover: 0 20px 60px hsl(0 0% 0% / 0.5), 0 0 30px hsl(199 89% 48% / 0.15);
+  /* Dark theme (default intent — next-themes adds .dark to <html>) */
+  .dark {
+    --background: 222 28% 4%;
+    --foreground: 210 35% 97%;
 
-    --font-display: 'Inter', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --card: 222 25% 7%;
+    --card-foreground: 210 35% 97%;
+
+    --popover: 222 25% 7%;
+    --popover-foreground: 210 35% 97%;
+
+    --primary: 199 89% 52%;
+    --primary-foreground: 222 28% 4%;
+
+    --secondary: 222 22% 12%;
+    --secondary-foreground: 210 35% 97%;
+
+    --muted: 222 20% 14%;
+    --muted-foreground: 215 18% 58%;
+
+    --accent: 199 89% 52%;
+    --accent-foreground: 222 28% 4%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 18% 14%;
+    --input: 222 18% 14%;
+    --ring: 199 89% 52%;
+
+    --radius: 0.5rem;
   }
 }
 
+/* ─── Base Resets ───────────────────────────────────────────────────────── */
 @layer base {
   * {
     @apply border-border;
+    box-sizing: border-box;
   }
 
   html {
+    /* Lenis will override this for smooth scroll */
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    @apply antialiased;
-    font-family: var(--font-display);
-    background: var(--gradient-premium);
-    background-attachment: fixed;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Headings use Outfit */
+  h1, h2, h3, h4, h5, h6,
+  .font-display {
+    font-family: 'Outfit', system-ui, sans-serif;
+  }
+
+  /* Mono elements */
+  code, kbd, pre, samp,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  /* Text selection */
+  ::selection {
+    background-color: hsl(var(--primary) / 0.25);
     color: hsl(var(--foreground));
   }
 
-  ::selection {
-    @apply bg-primary/30 text-foreground;
+  /* Focus-visible — keyboard-only focus ring */
+  :focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Hide browser focus when using mouse */
+  :focus:not(:focus-visible) {
+    outline: none;
   }
 }
 
-@layer components {
-  .gradient-text {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-primary);
-  }
+/* ─── Custom Scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
 
-  .card-gradient {
-    background: var(--gradient-card);
-  }
-
-  .hero-gradient {
-    background: var(--gradient-hero);
-  }
-
-  .premium-gradient {
-    background: var(--gradient-premium);
-  }
-
-  .section-gradient {
-    background: var(--gradient-section);
-  }
-
-  .glow-effect {
-    box-shadow: var(--shadow-glow);
-  }
-
-  .glow-effect-accent {
-    box-shadow: var(--shadow-glow-accent);
-  }
-
-  .code-font {
-    font-family: var(--font-mono);
-  }
-
-  /* Premium glass effect */
-  .glass-effect {
-    background: hsl(225 25% 8% / 0.7);
-    backdrop-filter: blur(20px);
-    border: 1px solid hsl(225 20% 16% / 0.5);
+/* ─── Custom Cursor ─────────────────────────────────────────────────────── */
+@media (pointer: fine) {
+  * {
+    cursor: none !important;
   }
 }
 
+/* ─── Lenis smooth scroll ───────────────────────────────────────────────── */
+html.lenis {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ─── Utility Classes ───────────────────────────────────────────────────── */
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .font-display {
+    font-family: 'Outfit', system-ui, sans-serif;
+  }
+}
+
+/* ─── Reduced Motion Safety ─────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }

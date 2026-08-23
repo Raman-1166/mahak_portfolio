@@ -1,177 +1,232 @@
-import { motion } from "framer-motion";
-import { Mail, Github, Linkedin, Send } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Mail, Github, Linkedin, Send, CheckCircle2 } from 'lucide-react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { RevealOnScroll } from '@/components/motion/RevealOnScroll';
+import { TextReveal } from '@/components/motion/TextReveal';
+import { MagneticButton } from '@/components/motion/MagneticButton';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
-const contactInfo = [
+const EASING = [0.22, 1, 0.36, 1];
+
+const schema = z.object({
+  name: z.string().min(2, 'Name must be at least 2 characters'),
+  email: z.string().email('Please enter a valid email address'),
+  message: z.string().min(20, 'Message should be at least 20 characters'),
+});
+type FormData = z.infer<typeof schema>;
+
+const CONTACT_LINKS = [
   {
     icon: Mail,
-    label: "Email",
-    value: "ramanchourasiya2005@gmail.com",
-    href: "mailto:ramanchourasiya2005@gmail.com",
+    label: 'Email',
+    value: 'ramanchourasiya2005@gmail.com',
+    href: 'mailto:ramanchourasiya2005@gmail.com',
   },
   {
     icon: Github,
-    label: "GitHub",
-    value: "github.com/ramanchourasiya",
-    href: "https://github.com/dashboard",
+    label: 'GitHub',
+    value: 'github.com/Raman-1166',
+    href: 'https://github.com/Raman-1166',
   },
   {
     icon: Linkedin,
-    label: "LinkedIn",
-    value: "linkedin.com/in/ramanchourasiya",
-    href: "https://www.linkedin.com/in/raman-chourasiya-b5577a327/",
+    label: 'LinkedIn',
+    value: 'linkedin.com/in/raman-chourasiya-b5577a327',
+    href: 'https://www.linkedin.com/in/raman-chourasiya-b5577a327/',
   },
 ];
 
-const ContactCard = ({
-  item,
-  index,
-}: {
-  item: (typeof contactInfo)[0];
-  index: number;
-}) => {
+export function ContactSection() {
+  const prefersReduced = useReducedMotion();
+  const [submitted, setSubmitted] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    reset,
+  } = useForm<FormData>({ resolver: zodResolver(schema) });
+
+  const onSubmit = async (_data: FormData) => {
+    // NOTE: This is a frontend-only form — no backend connected.
+    // To wire it up, replace this with a fetch to your preferred email API
+    // (e.g. Formspree, EmailJS, or your own endpoint).
+    await new Promise((r) => setTimeout(r, 800)); // simulate network
+    setSubmitted(true);
+    reset();
+    setTimeout(() => setSubmitted(false), 5000);
+  };
+
   return (
-    <motion.a
-      href={item.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      initial={{ opacity: 0, y: 40, scale: 0.95 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.6, delay: index * 0.12, ease: [0.4, 0, 0.2, 1] }}
-      whileHover={{ y: -8, scale: 1.02 }}
-      className="group glass-effect rounded-xl p-6 flex items-center gap-4 transition-all duration-400 hover:shadow-xl hover:shadow-primary/15"
-    >
-      <motion.div
-        whileHover={{ rotate: 15, scale: 1.15 }}
-        transition={{ type: "spring", stiffness: 400, damping: 15 }}
-        className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center flex-shrink-0 group-hover:from-primary/30 group-hover:to-accent/30 transition-all duration-400"
-      >
-        <item.icon className="w-6 h-6 text-primary" />
-      </motion.div>
-      <div className="flex-1 min-w-0">
-        <p className="text-sm text-muted-foreground mb-1">{item.label}</p>
-        <p className="font-medium text-foreground truncate group-hover:text-primary transition-colors duration-300">
-          {item.value}
-        </p>
-      </div>
-      <motion.div
-        initial={{ opacity: 0, x: -10 }}
-        whileHover={{ opacity: 1, x: 0 }}
-        className="text-primary"
-      >
-        <Send className="w-5 h-5" />
-      </motion.div>
-    </motion.a>
-  );
-};
+    <section id="contact" className="py-24 lg:py-32 relative overflow-hidden">
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-border/60 to-transparent" />
 
-export const ContactSection = () => {
-  return (
-    <section id="contact" className="py-24 relative overflow-hidden">
-      {/* Premium background decorations */}
-      <div className="absolute inset-0 pointer-events-none">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          animate={{
-            scale: [1, 1.15, 1],
-            opacity: [0.15, 0.25, 0.15],
-          }}
-          transition={{
-            scale: { duration: 10, repeat: Infinity, ease: "easeInOut" },
-            opacity: { duration: 10, repeat: Infinity, ease: "easeInOut" },
-          }}
-          className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px]"
+      <div className="container mx-auto px-4 sm:px-6">
+        {/* Header */}
+        <RevealOnScroll className="mb-4">
+          <p className="font-mono text-primary text-sm tracking-widest uppercase">
+            // Contact
+          </p>
+        </RevealOnScroll>
+
+        <TextReveal
+          text="Let's work together"
+          as="h2"
+          className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-foreground mb-6"
+          delay={0.1}
         />
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          animate={{
-            scale: [1.1, 1, 1.1],
-            opacity: [0.1, 0.2, 0.1],
-          }}
-          transition={{
-            scale: { duration: 12, repeat: Infinity, ease: "easeInOut" },
-            opacity: { duration: 12, repeat: Infinity, ease: "easeInOut" },
-          }}
-          className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[120px]"
-        />
-      </div>
 
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-          className="text-center mb-16"
-        >
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="inline-block font-mono text-primary text-sm mb-4"
-          >
-            // Get In Touch
-          </motion.span>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-3xl sm:text-4xl font-bold text-foreground mb-4"
-          >
-            Let's Connect
-          </motion.h2>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-            className="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full mb-6"
-          />
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.5, duration: 0.6 }}
-            className="text-muted-foreground max-w-2xl mx-auto"
-          >
-            I'm always open to discussing new opportunities, collaborations,
-            or just having a chat about Java development.
-          </motion.p>
-        </motion.div>
+        <RevealOnScroll delay={0.2} className="mb-14">
+          <p className="text-muted-foreground max-w-xl text-base sm:text-lg">
+            Open to full-time roles, internships, and collaborations. Reach out
+            via the form or any channel below — I reply fast.
+          </p>
+        </RevealOnScroll>
 
-        <div className="max-w-2xl mx-auto">
-          <div className="grid gap-4">
-            {contactInfo.map((item, index) => (
-              <ContactCard key={item.label} item={item} index={index} />
+        <div className="grid lg:grid-cols-[1fr_420px] gap-12 lg:gap-16 items-start">
+          {/* Form */}
+          <RevealOnScroll delay={0.1}>
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              noValidate
+              className="space-y-5"
+              aria-label="Contact form"
+            >
+              {/* Name */}
+              <div className="space-y-1.5">
+                <label htmlFor="contact-name" className="text-sm font-medium text-foreground">
+                  Name
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  autoComplete="name"
+                  placeholder="Your name"
+                  {...register('name')}
+                  className="w-full px-4 py-3 rounded-xl border border-border/50 bg-card/40 backdrop-blur-sm text-foreground placeholder:text-muted-foreground/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-all duration-200"
+                  aria-invalid={errors.name ? 'true' : 'false'}
+                  aria-describedby={errors.name ? 'name-error' : undefined}
+                />
+                {errors.name && (
+                  <p id="name-error" className="text-xs text-red-400 font-mono" role="alert">
+                    {errors.name.message}
+                  </p>
+                )}
+              </div>
+
+              {/* Email */}
+              <div className="space-y-1.5">
+                <label htmlFor="contact-email" className="text-sm font-medium text-foreground">
+                  Email
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  {...register('email')}
+                  className="w-full px-4 py-3 rounded-xl border border-border/50 bg-card/40 backdrop-blur-sm text-foreground placeholder:text-muted-foreground/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-all duration-200"
+                  aria-invalid={errors.email ? 'true' : 'false'}
+                  aria-describedby={errors.email ? 'email-error' : undefined}
+                />
+                {errors.email && (
+                  <p id="email-error" className="text-xs text-red-400 font-mono" role="alert">
+                    {errors.email.message}
+                  </p>
+                )}
+              </div>
+
+              {/* Message */}
+              <div className="space-y-1.5">
+                <label htmlFor="contact-message" className="text-sm font-medium text-foreground">
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={5}
+                  placeholder="Tell me about the role, project, or just say hello..."
+                  {...register('message')}
+                  className="w-full px-4 py-3 rounded-xl border border-border/50 bg-card/40 backdrop-blur-sm text-foreground placeholder:text-muted-foreground/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-all duration-200 resize-none"
+                  aria-invalid={errors.message ? 'true' : 'false'}
+                  aria-describedby={errors.message ? 'msg-error' : undefined}
+                />
+                {errors.message && (
+                  <p id="msg-error" className="text-xs text-red-400 font-mono" role="alert">
+                    {errors.message.message}
+                  </p>
+                )}
+              </div>
+
+              {/* Disclaimer */}
+              <p className="text-xs font-mono text-muted-foreground/50">
+                // Frontend-only form — connects to email API when configured
+              </p>
+
+              <MagneticButton>
+                <motion.button
+                  type="submit"
+                  disabled={isSubmitting || submitted}
+                  whileHover={prefersReduced ? {} : { scale: 1.02, y: -1 }}
+                  whileTap={prefersReduced ? {} : { scale: 0.98 }}
+                  className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm shadow-md shadow-primary/25 hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200"
+                >
+                  {submitted ? (
+                    <>
+                      <CheckCircle2 className="w-4 h-4" />
+                      Message Sent!
+                    </>
+                  ) : isSubmitting ? (
+                    <>
+                      <motion.span
+                        animate={{ rotate: 360 }}
+                        transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+                        className="inline-block w-4 h-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full"
+                      />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" />
+                      Send Message
+                    </>
+                  )}
+                </motion.button>
+              </MagneticButton>
+            </form>
+          </RevealOnScroll>
+
+          {/* Contact links */}
+          <RevealOnScroll delay={0.25} className="space-y-4">
+            {CONTACT_LINKS.map(({ icon: Icon, label, value, href }, i) => (
+              <motion.a
+                key={label}
+                href={href}
+                target={href.startsWith('mailto') ? undefined : '_blank'}
+                rel="noopener noreferrer"
+                initial={prefersReduced ? {} : { opacity: 0, x: 16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.3 + i * 0.1, duration: 0.5, ease: EASING }}
+                whileHover={prefersReduced ? {} : { x: 4 }}
+                className="flex items-center gap-4 p-5 rounded-xl border border-border/50 bg-card/40 backdrop-blur-sm hover:border-primary/25 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 group"
+              >
+                <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 group-hover:bg-primary/15 transition-colors duration-200">
+                  <Icon className="w-4.5 h-4.5 text-primary" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs text-muted-foreground font-mono mb-0.5">{label}</p>
+                  <p className="text-sm font-medium text-foreground truncate group-hover:text-primary transition-colors duration-200">
+                    {value}
+                  </p>
+                </div>
+              </motion.a>
             ))}
-          </div>
-
-          {/* CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="text-center mt-12"
-          >
-            <motion.div whileHover={{ scale: 1.08, y: -3 }} whileTap={{ scale: 0.98 }}>
-              <Button variant="hero" size="lg" asChild className="shadow-lg shadow-primary/20">
-                <a href="mailto:ramanchourasiya2005@gmail.com">
-                  <Mail className="w-5 h-5" />
-                  Send Me an Email
-                </a>
-              </Button>
-            </motion.div>
-          </motion.div>
+          </RevealOnScroll>
         </div>
       </div>
     </section>
   );
-};
+}
