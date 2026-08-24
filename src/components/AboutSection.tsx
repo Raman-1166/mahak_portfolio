@@ -8,7 +8,7 @@ const EASING = [0.22, 1, 0.36, 1];
 
 const SNAPSHOT = [
   { icon: Briefcase, label: 'Role', value: 'Java & Full-Stack Developer' },
-  { icon: GraduationCap, label: 'Education', value: 'TODO: Add your degree' },
+  { icon: GraduationCap, label: 'Education', value: 'Bachelor of Science (Computer Science)' },
   { icon: MapPin, label: 'Location', value: 'India' },
   { icon: Zap, label: 'Focus', value: 'Spring Boot · React · MySQL' },
 ];
@@ -42,9 +42,11 @@ export function AboutSection() {
 
             <div className="space-y-5">
               {[
-                `I'm a dedicated Java Developer with a strong foundation in Core Java, Object-Oriented Programming, and modern software development principles. I've built desktop applications with Java AWT & Swing, and database-driven systems with JDBC and MySQL.`,
-                `On the frontend, I work with React and Tailwind CSS to build interfaces that are as thoughtfully designed as the systems behind them — including a full-stack hospital management platform used for real ward tracking.`,
-                `I'm currently seeking opportunities where I can contribute to meaningful projects, grow alongside strong engineering teams, and continue pushing what I can build.`,
+                `I'm a Java Backend Developer who enjoys building reliable and useful software. I have a strong foundation in Core Java, Object-Oriented Programming, and problem-solving, along with hands-on experience in Spring Boot, REST APIs, JDBC, and MySQL. I focus on turning real requirements into simple and well-structured backend solutions.`,
+
+                `I have built projects in areas like banking, healthcare, and civic management. Through these projects, I have worked with databases, authentication, transactions, APIs, and different backend layers. I also have experience with React, Vite, and Tailwind CSS, which helps me understand both the frontend and backend sides of an application.`,
+
+                `I'm looking for an opportunity where I can work on real-world projects, learn from experienced developers, contribute to a strong team, and continue growing as a Java Backend Developer.`
               ].map((para, i) => (
                 <RevealOnScroll key={i} delay={i * 0.1}>
                   <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">

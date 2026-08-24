@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, Github, Linkedin, Send, CheckCircle2 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Mail, Github, Linkedin, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -8,22 +8,24 @@ import { RevealOnScroll } from '@/components/motion/RevealOnScroll';
 import { TextReveal } from '@/components/motion/TextReveal';
 import { MagneticButton } from '@/components/motion/MagneticButton';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { sendContactEmail } from '@/services/emailService';
 
 const EASING = [0.22, 1, 0.36, 1];
 
 const schema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email address'),
-  message: z.string().min(20, 'Message should be at least 20 characters'),
+  name: z.string().trim().min(1, 'Name is required'),
+  email: z.string().trim().email('Please enter a valid email address'),
+  message: z.string().trim().min(1, 'Message is required'),
 });
+
 type FormData = z.infer<typeof schema>;
 
 const CONTACT_LINKS = [
   {
     icon: Mail,
     label: 'Email',
-    value: 'ramanchourasiya2005@gmail.com',
-    href: 'mailto:ramanchourasiya2005@gmail.com',
+    value: 'mahakurjane246@gmail.com',
+    href: 'mailto:mahakurjane246@gmail.com',
   },
   {
     icon: Github,
@@ -34,14 +36,14 @@ const CONTACT_LINKS = [
   {
     icon: Linkedin,
     label: 'LinkedIn',
-    value: 'linkedin.com/in/raman-chourasiya-b5577a327',
-    href: 'https://www.linkedin.com/in/raman-chourasiya-b5577a327/',
+    value: 'https://www.linkedin.com/in/mahak-urjane-404125361/',
+    href: 'https://www.linkedin.com/in/mahak-urjane-404125361/',
   },
 ];
 
 export function ContactSection() {
   const prefersReduced = useReducedMotion();
-  const [submitted, setSubmitted] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   const {
     register,
@@ -50,14 +52,29 @@ export function ContactSection() {
     reset,
   } = useForm<FormData>({ resolver: zodResolver(schema) });
 
-  const onSubmit = async (_data: FormData) => {
-    // NOTE: This is a frontend-only form — no backend connected.
-    // To wire it up, replace this with a fetch to your preferred email API
-    // (e.g. Formspree, EmailJS, or your own endpoint).
-    await new Promise((r) => setTimeout(r, 800)); // simulate network
-    setSubmitted(true);
-    reset();
-    setTimeout(() => setSubmitted(false), 5000);
+  const onSubmit = async (data: FormData) => {
+    setStatusMessage(null);
+    try {
+      await sendContactEmail({
+        name: data.name,
+        email: data.email,
+        message: data.message,
+      });
+      setStatusMessage({
+        type: 'success',
+        text: 'Message sent successfully!',
+      });
+      reset();
+      setTimeout(() => {
+        setStatusMessage((prev) => (prev?.type === 'success' ? null : prev));
+      }, 5000);
+    } catch (err) {
+      console.error('Contact form submission error:', err);
+      setStatusMessage({
+        type: 'error',
+        text: 'Failed to send message. Please try again.',
+      });
+    }
   };
 
   return (
@@ -106,7 +123,8 @@ export function ContactSection() {
                   autoComplete="name"
                   placeholder="Your name"
                   {...register('name')}
-                  className="w-full px-4 py-3 rounded-xl border border-border/50 bg-card/40 backdrop-blur-sm text-foreground placeholder:text-muted-foreground/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-all duration-200"
+                  disabled={isSubmitting}
+                  className="w-full px-4 py-3 rounded-xl border border-border/50 bg-card/40 backdrop-blur-sm text-foreground placeholder:text-muted-foreground/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 disabled:opacity-60 transition-all duration-200"
                   aria-invalid={errors.name ? 'true' : 'false'}
                   aria-describedby={errors.name ? 'name-error' : undefined}
                 />
@@ -128,7 +146,8 @@ export function ContactSection() {
                   autoComplete="email"
                   placeholder="you@example.com"
                   {...register('email')}
-                  className="w-full px-4 py-3 rounded-xl border border-border/50 bg-card/40 backdrop-blur-sm text-foreground placeholder:text-muted-foreground/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-all duration-200"
+                  disabled={isSubmitting}
+                  className="w-full px-4 py-3 rounded-xl border border-border/50 bg-card/40 backdrop-blur-sm text-foreground placeholder:text-muted-foreground/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 disabled:opacity-60 transition-all duration-200"
                   aria-invalid={errors.email ? 'true' : 'false'}
                   aria-describedby={errors.email ? 'email-error' : undefined}
                 />
@@ -149,7 +168,8 @@ export function ContactSection() {
                   rows={5}
                   placeholder="Tell me about the role, project, or just say hello..."
                   {...register('message')}
-                  className="w-full px-4 py-3 rounded-xl border border-border/50 bg-card/40 backdrop-blur-sm text-foreground placeholder:text-muted-foreground/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-all duration-200 resize-none"
+                  disabled={isSubmitting}
+                  className="w-full px-4 py-3 rounded-xl border border-border/50 bg-card/40 backdrop-blur-sm text-foreground placeholder:text-muted-foreground/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 disabled:opacity-60 transition-all duration-200 resize-none"
                   aria-invalid={errors.message ? 'true' : 'false'}
                   aria-describedby={errors.message ? 'msg-error' : undefined}
                 />
@@ -160,25 +180,39 @@ export function ContactSection() {
                 )}
               </div>
 
-              {/* Disclaimer */}
-              <p className="text-xs font-mono text-muted-foreground/50">
-                // Frontend-only form — connects to email API when configured
-              </p>
+              {/* Status Alert Message */}
+              <AnimatePresence>
+                {statusMessage && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    className={`flex items-center gap-2 p-3 rounded-xl border text-xs font-mono ${
+                      statusMessage.type === 'success'
+                        ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-400'
+                        : 'bg-red-950/40 border-red-500/40 text-red-400'
+                    }`}
+                  >
+                    {statusMessage.type === 'success' ? (
+                      <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+                    ) : (
+                      <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                    )}
+                    <span>{statusMessage.text}</span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
+              {/* Submit Button */}
               <MagneticButton>
                 <motion.button
                   type="submit"
-                  disabled={isSubmitting || submitted}
+                  disabled={isSubmitting}
                   whileHover={prefersReduced ? {} : { scale: 1.02, y: -1 }}
                   whileTap={prefersReduced ? {} : { scale: 0.98 }}
                   className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm shadow-md shadow-primary/25 hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200"
                 >
-                  {submitted ? (
-                    <>
-                      <CheckCircle2 className="w-4 h-4" />
-                      Message Sent!
-                    </>
-                  ) : isSubmitting ? (
+                  {isSubmitting ? (
                     <>
                       <motion.span
                         animate={{ rotate: 360 }}
@@ -186,6 +220,11 @@ export function ContactSection() {
                         className="inline-block w-4 h-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full"
                       />
                       Sending...
+                    </>
+                  ) : statusMessage?.type === 'success' ? (
+                    <>
+                      <CheckCircle2 className="w-4 h-4" />
+                      Message sent successfully!
                     </>
                   ) : (
                     <>

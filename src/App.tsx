@@ -3,12 +3,14 @@ import { ThemeProvider } from 'next-themes';
 import Lenis from 'lenis';
 import { ScrollProgress } from '@/components/motion/ScrollProgress';
 import { CustomCursor } from '@/components/motion/CustomCursor';
+import { ParticleBackground } from '@/components/ParticleBackground';
+import { RobotController } from '@/components/Robot';
 import { Navbar } from '@/components/Navbar';
 import { HeroSection } from '@/components/HeroSection';
 import { AboutSection } from '@/components/AboutSection';
 import { SkillsSection } from '@/components/SkillsSection';
 import { ProjectsSection } from '@/components/ProjectsSection';
-import { ExperienceSection } from '@/components/Experience';
+import { ExperienceSection } from '@/components/experience';
 import { ContactSection } from '@/components/ContactSection';
 import { Footer } from '@/components/Footer';
 import './index.css';
@@ -36,6 +38,12 @@ function PortfolioApp() {
 
   return (
     <>
+      {/* 3D Particle Nebula backdrop */}
+      <ParticleBackground />
+
+      {/* Interactive Developer Robot Companion */}
+      <RobotController />
+
       {/* Global motion layer */}
       <ScrollProgress />
       <CustomCursor />
@@ -62,6 +70,7 @@ export default function App() {
     <ThemeProvider
       attribute="class"
       defaultTheme="dark"
+      forcedTheme="dark"
       enableSystem={false}
       disableTransitionOnChange={false}
     >

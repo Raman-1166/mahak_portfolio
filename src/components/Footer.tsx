@@ -10,12 +10,12 @@ const SOCIAL_LINKS = [
   },
   {
     icon: Linkedin,
-    href: 'https://www.linkedin.com/in/raman-chourasiya-b5577a327/',
+    href: 'https://www.linkedin.com/in/mahak-urjane-404125361/',
     label: 'LinkedIn profile',
   },
   {
     icon: Mail,
-    href: 'mailto:ramanchourasiya2005@gmail.com',
+    href: 'mailto:mahakurjane246@gmial.com',
     label: 'Send email',
   },
 ];
@@ -33,14 +33,14 @@ export function Footer() {
               <Code2 className="w-3.5 h-3.5 text-primary" />
             </div>
             <span>
-              <span className="text-primary">RC</span>
-              <span className="text-muted-foreground font-light">.dev</span>
+              <span className="text-primary">mahak</span>
+              <span className="text-muted-foreground font-light">.java</span>
             </span>
           </div>
 
           {/* Copyright */}
           <p className="text-sm text-muted-foreground text-center">
-            © {new Date().getFullYear()} Raman Chourasiya. Built with React + Framer Motion.
+            © {new Date().getFullYear()} Mahak Urjane. Built with React + Framer Motion.
           </p>
 
           {/* Social + back-to-top */}

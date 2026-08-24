@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Code2, Menu, X, Download, Sun, Moon } from 'lucide-react';
-import { useTheme } from 'next-themes';
+import { Code2, Menu, X, Download } from 'lucide-react';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
@@ -17,7 +16,6 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const activeSection = useActiveSection();
-  const { theme, setTheme } = useTheme();
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
@@ -49,14 +47,14 @@ export function Navbar() {
             className="flex items-center gap-2 text-foreground font-mono font-bold text-lg"
             whileHover={prefersReduced ? {} : { scale: 1.05 }}
             whileTap={prefersReduced ? {} : { scale: 0.95 }}
-            aria-label="Raman Chourasiya — back to top"
+            aria-label="Mahak Urjane — back to top"
           >
             <div className="w-7 h-7 rounded-md bg-primary/15 border border-primary/30 flex items-center justify-center">
               <Code2 className="w-4 h-4 text-primary" />
             </div>
             <span>
-              <span className="text-primary">RC</span>
-              <span className="text-muted-foreground font-light">.dev</span>
+              <span className="text-primary">mahak</span>
+              <span className="text-muted-foreground font-light">.java</span>
             </span>
           </motion.a>
 
@@ -93,24 +91,13 @@ export function Navbar() {
 
           {/* Right actions */}
           <div className="hidden md:flex items-center gap-3">
-            {/* Theme toggle */}
-            <motion.button
-              whileHover={prefersReduced ? {} : { scale: 1.1 }}
-              whileTap={prefersReduced ? {} : { scale: 0.9 }}
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="w-9 h-9 rounded-lg border border-border/40 flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-border transition-all duration-200"
-              aria-label="Toggle colour theme"
-            >
-              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </motion.button>
-
             {/* Resume */}
             <motion.a
-              href="/resume.pdf"
+              href="/mahak.pdf"
               download
               whileHover={prefersReduced ? {} : { scale: 1.03, y: -1 }}
               whileTap={prefersReduced ? {} : { scale: 0.97 }}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors duration-200"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors duration-200 shadow-md shadow-primary/20"
             >
               <Download className="w-3.5 h-3.5" />
               Resume
@@ -119,14 +106,6 @@ export function Navbar() {
 
           {/* Mobile controls */}
           <div className="md:hidden flex items-center gap-2">
-            <motion.button
-              whileTap={prefersReduced ? {} : { scale: 0.9 }}
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="w-9 h-9 rounded-lg border border-border/40 flex items-center justify-center text-muted-foreground"
-              aria-label="Toggle colour theme"
-            >
-              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </motion.button>
             <motion.button
               whileTap={prefersReduced ? {} : { scale: 0.9 }}
               onClick={() => setIsOpen(!isOpen)}
@@ -169,7 +148,7 @@ export function Navbar() {
                 </motion.a>
               ))}
               <a
-                href="/resume.pdf"
+                href="/mahak.pdf"
                 download
                 onClick={handleNavClick}
                 className="mt-2 flex items-center gap-2 px-4 py-3 rounded-lg bg-primary text-primary-foreground text-sm font-medium"

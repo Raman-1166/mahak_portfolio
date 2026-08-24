@@ -9,11 +9,16 @@ const EASING = [0.22, 1, 0.36, 1];
 
 const TERMINAL_LINES = [
   '$ whoami',
-  'Raman Chourasiya — Java & Full-Stack Developer',
+  'Mahak Urjane — Java Backend Developer',
+
   '$ cat status.txt',
-  'Open to opportunities · Building real things',
+  'Open to opportunities · Building real-world backend systems',
+
   '$ ls skills/',
-  'Java  Spring-Boot  React  MySQL  OOP  REST-APIs',
+  'Java  Spring-Boot  REST-APIs  JDBC  MySQL  OOP',
+
+  '$ ./build.sh',
+  'Designing · Developing · Debugging · Improving',
 ];
 
 const fadeUp = (delay = 0) => ({
@@ -86,7 +91,7 @@ export function HeroSection() {
               </motion.p>
 
               <TextReveal
-                text="Raman Chourasiya"
+                text="Mahak Urjane"
                 as="h1"
                 className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold text-foreground leading-[1.05] tracking-tight"
                 delay={0.5}
@@ -130,7 +135,7 @@ export function HeroSection() {
 
               <MagneticButton>
                 <motion.a
-                  href="/resume.pdf"
+                  href="/mahak.pdf"
                   download
                   whileHover={prefersReduced ? {} : { scale: 1.03, y: -2 }}
                   whileTap={prefersReduced ? {} : { scale: 0.97 }}
@@ -150,10 +155,10 @@ export function HeroSection() {
                 { icon: Github, href: 'https://github.com/Raman-1166', label: 'GitHub' },
                 {
                   icon: Linkedin,
-                  href: 'https://www.linkedin.com/in/raman-chourasiya-b5577a327/',
+                  href: 'https://www.linkedin.com/in/mahak-urjane-404125361/',
                   label: 'LinkedIn',
                 },
-                { icon: Mail, href: 'mailto:ramanchourasiya2005@gmail.com', label: 'Email' },
+                { icon: Mail, href: 'mailto:mahakurjane246@gmail.com', label: 'Email' },
               ].map(({ icon: Icon, href, label }) => (
                 <motion.a
                   key={label}

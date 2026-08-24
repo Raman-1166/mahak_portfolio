@@ -40,6 +40,31 @@ export const projects: Project[] = [
     color: 'from-cyan-500 to-blue-600',
   },
   {
+    id: 'bank-management',
+    title: 'Bank Management System',
+    subtitle: 'Banking & Transaction Management Platform',
+    description:
+      'A backend-focused banking management system that manages customers, accounts, deposits, withdrawals, money transfers, and transaction records through a secure REST API.',
+    problem:
+      'Traditional banking operations require reliable handling of customer accounts, balances, and financial transactions. Managing deposits, withdrawals, transfers, and transaction records manually can lead to errors, inconsistent balances, and poor transaction tracking.',
+    solution:
+      'Built a Spring Boot REST API that manages customers and bank accounts, processes deposits and withdrawals, performs account-to-account money transfers, and maintains transaction records using JDBC and MySQL. The application follows a layered architecture with Controller, Service, DAO, and Database layers.',
+    architecture: [
+      'Spring Boot REST API',
+      'Java',
+      'JDBC',
+      'MySQL Database',
+      'Controller-Service-DAO Architecture',
+      'Postman API Testing',
+    ],
+    tags: ['Java', 'Spring Boot', 'JDBC', 'MySQL', 'REST API', 'Postman'],
+    category: ['Full-Stack', 'Java', 'Spring Boot'],
+    github: 'https://github.com/Raman-1166/Bank-Management-System',
+    demo: '',
+    featured: true,
+    color: 'from-blue-500 to-indigo-600',
+  },
+  {
     id: 'emergency-pay',
     title: 'Emergency Pay Dashboard',
     subtitle: 'Financial Analytics Dashboard',
@@ -102,7 +127,7 @@ export const projects: Project[] = [
       'Dynamic Routing',
     ],
     tags: ['React', 'Tailwind CSS', 'Vite', 'Sports Management', 'Multi-Role Auth'],
-    category: ['Frontend'],
+    category: ['Full-Stack'],
     github: 'https://github.com/Raman-1166/cdgi-gamegrid',
     demo: 'https://cdgi-gamegrid.vercel.app/',
     featured: true,
