@@ -49,11 +49,11 @@ export function Navbar() {
             whileTap={prefersReduced ? {} : { scale: 0.95 }}
             aria-label="Mahak Urjane — back to top"
           >
-            <div className="w-7 h-7 rounded-md bg-primary/15 border border-primary/30 flex items-center justify-center">
-              <Code2 className="w-4 h-4 text-primary" />
+            <div className="w-8 h-8 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center font-mono font-bold text-xs text-primary shadow-[0_0_10px_rgba(6,182,212,0.25)] group-hover:scale-105 transition-transform">
+              MU
             </div>
             <span>
-              <span className="text-primary">mahak</span>
+              <span className="text-primary font-bold">mahak</span>
               <span className="text-muted-foreground font-light">.java</span>
             </span>
           </motion.a>

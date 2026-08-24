@@ -15,7 +15,7 @@ const SOCIAL_LINKS = [
   },
   {
     icon: Mail,
-    href: 'mailto:mahakurjane246@gmial.com',
+    href: 'mailto:mahakurjane246@gmail.com',
     label: 'Send email',
   },
 ];
@@ -29,11 +29,11 @@ export function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           {/* Logo / brand */}
           <div className="flex items-center gap-2 font-mono font-bold">
-            <div className="w-6 h-6 rounded bg-primary/15 border border-primary/25 flex items-center justify-center">
-              <Code2 className="w-3.5 h-3.5 text-primary" />
+            <div className="w-7 h-7 rounded-lg bg-primary/15 border border-primary/25 flex items-center justify-center text-xs font-mono font-bold text-primary">
+              MU
             </div>
             <span>
-              <span className="text-primary">mahak</span>
+              <span className="text-primary font-bold">mahak</span>
               <span className="text-muted-foreground font-light">.java</span>
             </span>
           </div>
