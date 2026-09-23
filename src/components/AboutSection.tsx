@@ -44,7 +44,7 @@ export function AboutSection() {
               {[
                 `I'm a Java Backend Developer who enjoys building reliable and useful software. I have a strong foundation in Core Java, Object-Oriented Programming, and problem-solving, along with hands-on experience in Spring Boot, REST APIs, JDBC, and MySQL. I focus on turning real requirements into simple and well-structured backend solutions.`,
 
-                `I have built projects in areas like banking, healthcare, and civic management. Through these projects, I have worked with databases, authentication, transactions, APIs, and different backend layers. I also have experience with React, Vite, and Tailwind CSS, which helps me understand both the frontend and backend sides of an application.`,
+                `I have built projects in areas like banking, e-learning management, and vehicle rental microservices. Through these projects, I have worked with databases, authentication, transactions, APIs, and different backend layers. I also have experience with React, Vite, and Tailwind CSS, which helps me understand both the frontend and backend sides of an application.`,
 
                 `I'm looking for an opportunity where I can work on real-world projects, learn from experienced developers, contribute to a strong team, and continue growing as a Java Backend Developer.`
               ].map((para, i) => (

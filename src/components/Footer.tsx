@@ -5,7 +5,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 const SOCIAL_LINKS = [
   {
     icon: Github,
-    href: 'https://github.com/Raman-1166',
+    href: 'https://github.com/mahakurjane246',
     label: 'GitHub profile',
   },
   {

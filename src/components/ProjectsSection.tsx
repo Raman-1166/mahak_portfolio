@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Github, ExternalLink } from 'lucide-react';
-import { projects, categories, type Category } from '@/data/projects';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Github, ExternalLink, Server } from 'lucide-react';
+import { projects, categories, type Category, type Project } from '@/data/projects';
 import { ProjectModal } from '@/components/ProjectModal';
-import { type Project } from '@/data/projects';
 import { RevealOnScroll } from '@/components/motion/RevealOnScroll';
 import { TextReveal } from '@/components/motion/TextReveal';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
@@ -23,91 +22,100 @@ function ProjectCard({
 
   return (
     <motion.article
-      initial={prefersReduced ? {} : { opacity: 0, y: 28 }}
+      layout
+      initial={prefersReduced ? {} : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.55, delay: index * 0.1, ease: EASING }}
-      className="group relative rounded-2xl border border-border/50 bg-card/40 backdrop-blur-sm overflow-hidden hover:border-primary/25 hover:shadow-xl hover:shadow-primary/8 transition-all duration-300"
+      viewport={{ once: true, margin: '-50px' }}
+      transition={{ duration: 0.45, delay: (index % 4) * 0.08, ease: EASING }}
+      className="group relative flex flex-col justify-between rounded-2xl border border-border/60 bg-card/40 backdrop-blur-md p-6 sm:p-7 transition-all duration-300 hover:border-primary/50 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-primary/5"
     >
-      {/* Top gradient stripe */}
-      <div className={`h-1 w-full bg-gradient-to-r ${project.color}`} />
+      {/* Top subtle glow line on hover */}
+      <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-primary/35 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-      <div className="p-6 flex flex-col h-full space-y-5">
-        {/* Title + subtitle */}
-        <div>
-          <div className="flex items-start justify-between gap-3 mb-1">
-            <h3
-              className="font-display font-bold text-lg text-foreground group-hover:text-primary transition-colors duration-200 cursor-pointer"
-              onClick={() => onOpen(project)}
-            >
-              {project.title}
-            </h3>
+      <div>
+        {/* Title + Status Badges */}
+        <div className="flex items-start justify-between gap-3 mb-1.5">
+          <h3
+            className="font-display font-bold uppercase tracking-wide text-lg sm:text-xl text-foreground group-hover:text-primary transition-colors duration-200 cursor-pointer"
+            onClick={() => onOpen(project)}
+          >
+            {project.title}
+          </h3>
+
+          <div className="flex items-center gap-2 shrink-0">
+            {project.demo && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold border border-emerald-500/40 bg-emerald-500/10 text-emerald-400">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                LIVE
+              </span>
+            )}
             {project.featured && (
-              <span className="shrink-0 px-2 py-0.5 rounded-full border border-primary/25 bg-primary/8 text-[10px] font-mono text-primary">
-                Featured
+              <span className="px-2 py-0.5 rounded-full border border-primary/30 bg-primary/10 text-[10px] font-mono text-primary font-medium">
+                FEATURED
               </span>
             )}
           </div>
-          <p className="text-xs font-mono text-muted-foreground">{project.subtitle}</p>
         </div>
 
-        {/* Description */}
-        <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 flex-1">
-          {project.description}
-        </p>
+        {/* Subtitle */}
+        {project.subtitle && (
+          <p className="text-xs font-mono text-muted-foreground/75 mb-3">
+            {project.subtitle}
+          </p>
+        )}
 
-        {/* Tags */}
-        <div className="flex flex-wrap gap-1.5">
-          {project.tags.slice(0, 4).map((tag) => (
+        {/* Tech tags as small pill badges */}
+        <div className="flex flex-wrap gap-1.5 sm:gap-2 my-3.5">
+          {project.tags.map((tag) => (
             <span
               key={tag}
-              className="px-2 py-0.5 rounded-md border border-border/40 bg-muted/20 text-[11px] font-mono text-muted-foreground"
+              className="px-2.5 py-0.5 rounded-full border border-border/70 bg-muted/30 text-[11px] font-mono text-neutral-300 group-hover:border-primary/30 transition-colors"
             >
               {tag}
             </span>
           ))}
-          {project.tags.length > 4 && (
-            <span className="px-2 py-0.5 text-[11px] font-mono text-muted-foreground">
-              +{project.tags.length - 4}
-            </span>
-          )}
         </div>
 
-        {/* Actions */}
-        <div className="flex items-center gap-2 pt-1">
-          <motion.button
-            whileHover={prefersReduced ? {} : { scale: 1.03, y: -1 }}
-            whileTap={prefersReduced ? {} : { scale: 0.97 }}
-            onClick={() => onOpen(project)}
-            className="flex-1 px-3 py-2 rounded-lg border border-primary/30 bg-primary/8 text-xs font-medium text-primary hover:bg-primary/15 transition-colors duration-200"
-          >
-            View Details
-          </motion.button>
-          <motion.a
+        {/* Description in muted gray */}
+        <p className="text-sm text-muted-foreground leading-relaxed font-normal">
+          {project.description}
+        </p>
+      </div>
+
+      {/* Thin divider and Action Buttons */}
+      <div className="mt-6 pt-5 border-t border-border/40 flex flex-wrap items-center gap-2.5">
+        {project.github && (
+          <a
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={prefersReduced ? {} : { scale: 1.08, y: -1 }}
-            whileTap={prefersReduced ? {} : { scale: 0.95 }}
-            className="w-9 h-9 rounded-lg border border-border/50 flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-border transition-all duration-200"
-            aria-label={`${project.title} GitHub repository`}
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg border border-border/80 bg-background/80 hover:bg-primary/10 hover:border-primary/50 hover:text-primary text-foreground text-xs font-mono font-medium transition-all duration-200"
           >
-            <Github className="w-4 h-4" />
-          </motion.a>
-          {project.demo && (
-            <motion.a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={prefersReduced ? {} : { scale: 1.08, y: -1 }}
-              whileTap={prefersReduced ? {} : { scale: 0.95 }}
-              className="w-9 h-9 rounded-lg border border-border/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/30 transition-all duration-200"
-              aria-label={`${project.title} live demo`}
-            >
-              <ExternalLink className="w-4 h-4" />
-            </motion.a>
-          )}
-        </div>
+            <Github className="w-3.5 h-3.5" />
+            View on GitHub
+          </a>
+        )}
+
+        {project.demo && (
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-mono font-bold transition-all duration-200 shadow-sm shadow-primary/20"
+          >
+            <ExternalLink className="w-3.5 h-3.5" />
+            Live Demo
+          </a>
+        )}
+
+        <button
+          type="button"
+          onClick={() => onOpen(project)}
+          className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-border/50 bg-transparent text-muted-foreground hover:text-foreground hover:border-border text-xs font-mono transition-colors ml-auto"
+        >
+          <Server className="w-3.5 h-3.5" />
+          Details
+        </button>
       </div>
     </motion.article>
   );
@@ -118,80 +126,96 @@ export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const prefersReduced = useReducedMotion();
 
-  const filtered =
+  const filteredProjects =
     activeCategory === 'All'
       ? projects
       : projects.filter((p) => p.category.includes(activeCategory));
 
   return (
-    <section id="projects" className="py-24 lg:py-32 relative overflow-hidden">
+    <section id="projects" className="py-24 lg:py-32 relative overflow-hidden bg-background">
+      {/* Thin top divider */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-border/60 to-transparent" />
 
-      <div className="container mx-auto px-4 sm:px-6">
-        {/* Header */}
-        <RevealOnScroll className="mb-4">
+      <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
+        {/* Section Label */}
+        <RevealOnScroll className="mb-3">
           <p className="font-mono text-primary text-sm tracking-widest uppercase">
-            // Projects
+            // PROJECTS
           </p>
         </RevealOnScroll>
 
-        <TextReveal
-          text="Things I've built"
-          as="h2"
-          className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-foreground mb-10"
-          delay={0.1}
-        />
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <TextReveal
+              text="PROJECTS"
+              as="h2"
+              className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold uppercase tracking-wider text-foreground"
+              delay={0.1}
+            />
+            <p className="text-muted-foreground font-mono text-xs sm:text-sm mt-2 max-w-2xl">
+              Production-ready microservices, enterprise Java backend architectures, and full-stack systems.
+            </p>
+          </div>
+        </div>
 
-        {/* Category filter */}
-        <RevealOnScroll delay={0.15} className="mb-10">
+        {/* Thin divider */}
+        <div className="h-px w-full bg-border/40 mb-8" />
+
+        {/* Category Filters */}
+        <RevealOnScroll delay={0.15} className="mb-8">
           <div
             className="flex flex-wrap gap-2"
             role="group"
             aria-label="Filter projects by category"
           >
-            {categories.map((cat) => (
-              <motion.button
-                key={cat}
-                whileTap={prefersReduced ? {} : { scale: 0.95 }}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-lg border text-sm font-medium transition-all duration-200 ${
-                  activeCategory === cat
-                    ? 'border-primary/60 bg-primary/12 text-primary'
-                    : 'border-border/50 text-muted-foreground hover:text-foreground hover:border-border/70'
-                }`}
-                aria-pressed={activeCategory === cat}
-              >
-                {cat}
-                <span className="ml-1.5 text-xs opacity-50">
-                  {cat === 'All'
-                    ? projects.length
-                    : projects.filter((p) => p.category.includes(cat)).length}
-                </span>
-              </motion.button>
-            ))}
+            {categories.map((cat) => {
+              const count =
+                cat === 'All'
+                  ? projects.length
+                  : projects.filter((p) => p.category.includes(cat)).length;
+
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-4 py-2 rounded-lg border text-xs sm:text-sm font-mono transition-all duration-200 ${
+                    activeCategory === cat
+                      ? 'border-primary/70 bg-primary/15 text-primary font-bold shadow-sm shadow-primary/15'
+                      : 'border-border/50 text-muted-foreground hover:text-foreground hover:border-border/80 bg-card/20'
+                  }`}
+                  aria-pressed={activeCategory === cat}
+                >
+                  {cat.toUpperCase()}
+                  <span className="ml-1.5 text-xs opacity-60">({count})</span>
+                </button>
+              );
+            })}
           </div>
         </RevealOnScroll>
 
-        {/* Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-6">
-          {filtered.map((project, i) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={i}
-              onOpen={setSelectedProject}
-            />
-          ))}
-        </div>
+        {/* All Projects Grid (Includes new projects and previous projects) */}
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, idx) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={idx}
+                onOpen={setSelectedProject}
+              />
+            ))}
+          </AnimatePresence>
+        </motion.div>
 
-        {filtered.length === 0 && (
-          <div className="text-center py-20 text-muted-foreground">
-            No projects in this category yet.
+        {filteredProjects.length === 0 && (
+          <div className="text-center py-20 text-muted-foreground font-mono text-sm">
+            No projects found in this category.
           </div>
         )}
       </div>
 
-      {/* Modal */}
+      {/* Deep Architecture Details Modal */}
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}

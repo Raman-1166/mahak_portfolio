@@ -17,7 +17,8 @@ export const skillCategories: SkillCategory[] = [
       {
         name: 'Java',
         projectIds: [
-          'smart-ward',
+          'online-learning-system',
+          'vehicle-rental-system',
           'bank-management',
           'emergency-pay',
           'student-management',
@@ -31,7 +32,6 @@ export const skillCategories: SkillCategory[] = [
       {
         name: 'JavaScript',
         projectIds: [
-          'smart-ward',
           'finance-dashboard',
           'jan-suraksha',
           'campus-navigator',
@@ -50,7 +50,6 @@ export const skillCategories: SkillCategory[] = [
       {
         name: 'HTML / CSS',
         projectIds: [
-          'smart-ward',
           'emergency-pay',
           'jan-suraksha',
           'campus-navigator',
@@ -59,7 +58,6 @@ export const skillCategories: SkillCategory[] = [
       {
         name: 'SQL',
         projectIds: [
-          'smart-ward',
           'bank-management',
           'student-management',
           'emergency-pay',
@@ -75,27 +73,24 @@ export const skillCategories: SkillCategory[] = [
       {
         name: 'Spring Boot',
         projectIds: [
-          'smart-ward',
+          'online-learning-system',
+          'vehicle-rental-system',
           'bank-management',
         ],
       },
       {
         name: 'Spring Security',
-        projectIds: [
-          'smart-ward',
-        ],
+        projectIds: [],
       },
       {
         name: 'Spring MVC',
         projectIds: [
-          'smart-ward',
           'bank-management',
         ],
       },
       {
         name: 'React',
         projectIds: [
-          'smart-ward',
           'finance-dashboard',
           'jan-suraksha',
           'campus-navigator',
@@ -133,7 +128,6 @@ export const skillCategories: SkillCategory[] = [
       {
         name: 'OOP',
         projectIds: [
-          'smart-ward',
           'bank-management',
           'student-management',
           'car-dodge-game',
@@ -142,7 +136,6 @@ export const skillCategories: SkillCategory[] = [
       {
         name: 'Exception Handling',
         projectIds: [
-          'smart-ward',
           'bank-management',
           'student-management',
         ],
@@ -150,7 +143,6 @@ export const skillCategories: SkillCategory[] = [
       {
         name: 'Collections Framework',
         projectIds: [
-          'smart-ward',
           'bank-management',
           'student-management',
         ],
@@ -158,14 +150,13 @@ export const skillCategories: SkillCategory[] = [
       {
         name: 'REST APIs',
         projectIds: [
-          'smart-ward',
+          'online-learning-system',
           'bank-management',
         ],
       },
       {
         name: 'CRUD Operations',
         projectIds: [
-          'smart-ward',
           'bank-management',
           'student-management',
         ],
@@ -180,20 +171,15 @@ export const skillCategories: SkillCategory[] = [
       },
       {
         name: 'JWT Authentication',
-        projectIds: [
-          'smart-ward',
-        ],
+        projectIds: [],
       },
       {
         name: 'Role-Based Access Control',
-        projectIds: [
-          'smart-ward',
-        ],
+        projectIds: [],
       },
       {
         name: 'MVC Architecture',
         projectIds: [
-          'smart-ward',
           'bank-management',
         ],
       },
@@ -207,7 +193,8 @@ export const skillCategories: SkillCategory[] = [
       {
         name: 'MySQL',
         projectIds: [
-          'smart-ward',
+          'online-learning-system',
+          'vehicle-rental-system',
           'bank-management',
           'student-management',
           'emergency-pay',
@@ -223,7 +210,8 @@ export const skillCategories: SkillCategory[] = [
       {
         name: 'Git & GitHub',
         projectIds: [
-          'smart-ward',
+          'online-learning-system',
+          'vehicle-rental-system',
           'bank-management',
           'emergency-pay',
           'student-management',
@@ -236,7 +224,7 @@ export const skillCategories: SkillCategory[] = [
       {
         name: 'Postman',
         projectIds: [
-          'smart-ward',
+          'online-learning-system',
           'bank-management',
         ],
       },
@@ -251,7 +239,8 @@ export const skillCategories: SkillCategory[] = [
       {
         name: 'IntelliJ IDEA',
         projectIds: [
-          'smart-ward',
+          'online-learning-system',
+          'vehicle-rental-system',
           'bank-management',
           'emergency-pay',
           'student-management',
@@ -260,7 +249,8 @@ export const skillCategories: SkillCategory[] = [
       {
         name: 'Maven',
         projectIds: [
-          'smart-ward',
+          'online-learning-system',
+          'vehicle-rental-system',
           'bank-management',
           'emergency-pay',
         ],

@@ -152,7 +152,7 @@ export function HeroSection() {
               className="flex items-center gap-3"
             >
               {[
-                { icon: Github, href: 'https://github.com/Raman-1166', label: 'GitHub' },
+                { icon: Github, href: 'https://github.com/mahakurjane246', label: 'GitHub' },
                 {
                   icon: Linkedin,
                   href: 'https://www.linkedin.com/in/mahak-urjane-404125361/',

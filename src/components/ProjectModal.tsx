@@ -160,15 +160,17 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
               {/* Links */}
               <div className="flex flex-wrap gap-3 pt-2 border-t border-border/40">
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border/50 text-sm font-medium text-foreground hover:bg-muted/30 hover:border-border transition-all duration-200"
-                >
-                  <Github className="w-4 h-4" />
-                  View Code
-                </a>
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border/50 text-sm font-medium text-foreground hover:bg-muted/30 hover:border-border transition-all duration-200"
+                  >
+                    <Github className="w-4 h-4" />
+                    View Code
+                  </a>
+                )}
                 {project.demo && (
                   <a
                     href={project.demo}

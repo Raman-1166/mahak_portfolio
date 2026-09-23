@@ -30,8 +30,8 @@ const CONTACT_LINKS = [
   {
     icon: Github,
     label: 'GitHub',
-    value: 'github.com/Raman-1166',
-    href: 'https://github.com/Raman-1166',
+    value: 'github.com/mahakurjane246',
+    href: 'https://github.com/mahakurjane246',
   },
   {
     icon: Linkedin,
